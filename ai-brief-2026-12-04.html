@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 早报 · 2026-12-04</title>
+  <style>
+:root {
+--ink: #171717; --muted: #6b7280; --paper: #f5f2ea; --card: #fff;
+--line: #e7e2d8; --jike: #f5c542; --zhihu: #1772f6; --x: #111;
+--weibo: #ff8200; --green: #0f766e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; line-height: 1.7; }
+a { color: inherit; }
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 18px 56px; }
+.hero { position: relative; overflow: hidden; background: #111827; color: #fff; border-radius: 28px; padding: 42px; box-shadow: 0 20px 50px rgba(17,24,39,.16); }
+.hero::after { content: ""; position: absolute; width: 360px; height: 360px; right: -90px; top: -150px; background: radial-gradient(circle, rgba(245,197,66,.58), rgba(245,197,66,0) 68%); }
+.eyebrow { position: relative; z-index: 1; color: #f5c542; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; }
+.hero h1 { position: relative; z-index: 1; margin: 12px 0 4px; font-size: clamp(38px, 7vw, 72px); line-height: 1.05; letter-spacing: -.04em; }
+.date { position: relative; z-index: 1; margin: 0 0 18px; color: #d1d5db; font-size: 15px; }
+.date .archive-link { color: #f5c542; text-decoration: none; font-weight: 600; }
+.date .archive-link:hover, footer .archive-link:hover { text-decoration: underline; }
+footer .archive-link { color: var(--green); text-decoration: none; font-weight: 600; }
+.lead { position: relative; z-index: 1; max-width: 760px; margin: 0; color: #f3f4f6; font-size: 17px; }
+.hero-tags { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.hero-tags span { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); padding: 5px 11px; border-radius: 999px; font-size: 13px; }
+section { margin-top: 34px; }
+h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.section-head span { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.section-head h2 { white-space: nowrap; flex-shrink: 0; }
+.summary { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px 26px; box-shadow: 0 8px 26px rgba(23,23,23,.05); }
+.summary h2 { margin-bottom: 12px; }
+.summary ol { margin: 0; padding-left: 22px; }
+.summary li { margin: 8px 0; }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: start; }
+.grid.cols-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.grid.six { grid-template-columns: repeat(6,minmax(0,1fr)); }
+.grid.six > .card { grid-column: span 3; }
+.grid.six > .card.third { grid-column: span 2; }
+.card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: 0 8px 24px rgba(23,23,23,.045); }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800; color: #111; background: #e5e7eb; white-space: nowrap; }
+.badge.jike { background: var(--jike); }
+.badge.zhihu { background: var(--zhihu); color: #fff; }
+.badge.x { background: var(--x); color: #fff; }
+.badge.weibo { background: var(--weibo); color: #fff; }
+.badge.github { background: #24292f; color: #fff; }
+.badge.aihot { background: #ef4444; color: #fff; }
+.badge.media { background: #6d28d9; color: #fff; }
+.meta { color: var(--muted); font-size: 12px; text-align: right; }
+.card h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.4; letter-spacing: -.015em; }
+.author { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+.summary-text { margin: 0 0 14px; color: #333; }
+.discussion { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); color: #444; font-size: 14px; }
+.discussion strong { color: var(--green); }
+.toggle, .toggle-bottom, .tagline { display: none; }
+.more { display: flex; flex-direction: column; }
+.impact { margin: 12px 0 0; padding: 10px 12px; background: #f0fdf4; border-radius: 12px; color: #14532d; font-size: 14px; }
+.impact strong { color: #15803d; }
+.link { display: inline-block; margin-top: 14px; color: #0f766e; font-weight: 700; text-decoration: none; font-size: 14px; }
+.link:hover { text-decoration: underline; }
+.takeaway { background: #0f766e; color: #fff; border-radius: 24px; padding: 26px; }
+.takeaway h2 { color: #fff; }
+.takeaway-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 18px; }
+.takeaway-item { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 16px; }
+.takeaway-item span { display: block; color: #a7f3d0; font-size: 12px; font-weight: 800; letter-spacing: .12em; margin-bottom: 8px; }
+.takeaway-item p { margin: 0; color: #ecfdf5; font-size: 14px; }
+footer { margin-top: 28px; color: var(--muted); font-size: 12px; text-align: center; }
+@media (max-width: 760px) {
+.page { padding: 12px 10px 36px; }
+.hero { padding: 20px 16px; border-radius: 20px; }
+.hero h1 { margin: 8px 0 4px; font-size: 32px; }
+.date { margin: 0 0 10px; font-size: 13.5px; }
+.lead { font-size: 14px; line-height: 1.55; }
+.hero-tags { gap: 5px; margin-top: 12px; }
+.hero-tags span { padding: 3px 8px; font-size: 11.5px; line-height: 1.35; }
+section { margin-top: 18px; }
+.summary { padding: 14px 12px; border-radius: 18px; }
+.summary h2 { font-size: 18px; margin-bottom: 6px; }
+.summary ol { padding-left: 16px; }
+.summary li { margin: 5px 0; font-size: 13.5px; line-height: 1.55; }
+.section-head { flex-direction: column; align-items: flex-start; gap: 1px; margin-bottom: 8px; }
+.section-head h2 { font-size: 18px; }
+.section-head span { white-space: normal; font-size: 11.5px; line-height: 1.4; }
+.takeaway-grid { grid-template-columns: 1fr; }
+/* 兜底：不支持 :has() 的旧浏览器，保持单列完整卡片 */
+.grid, .grid.cols-3, .grid.six { grid-template-columns: 1fr; }
+.grid.six > .card, .grid.six > .card.third { grid-column: auto; }
+.card { padding: 13px 12px; }
+}
+@supports selector(:has(*)) {
+@media screen and (max-width: 760px) {
+/* 手机：两列“标题卡”，点一下在原位展开成整行看全文 */
+html { overflow-anchor: none; }
+.grid, .grid.cols-3, .grid.six { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; grid-auto-flow: dense; align-items: stretch; }
+.grid > .card { order: var(--ord); }
+.grid > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.card { position: relative; padding: 10px 10px 8px; border-radius: 13px; scroll-margin-top: 10px; }
+.card-top { margin-bottom: 5px; gap: 6px; }
+.badge { padding: 2px 7px; font-size: 10.5px; line-height: 1.35; }
+.meta { font-size: 11px; line-height: 1.35; }
+.card .meta, .card .author, .card .more { display: none; }
+.card h3 { margin: 0; font-size: 13.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.card .tagline { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 4px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+.tg:checked ~ .tagline { display: none; }
+.toggle { display: block; margin-top: auto; padding-top: 5px; color: var(--green); font-size: 11px; font-weight: 700; cursor: pointer; }
+.toggle::before { content: ""; position: absolute; inset: 0; }
+.toggle .t-close { display: none; }
+.tg:checked ~ .more { display: flex; }
+.tg:checked ~ .card-top .meta, .tg:checked ~ .author { display: block; }
+.tg:checked ~ h3 { margin: 0 0 4px; font-size: 16px; line-height: 1.4; }
+.tg:checked ~ .author { margin: 0 0 8px; font-size: 12px; }
+.tg:checked ~ .toggle { margin-top: 0; padding: 6px 0 8px; font-size: 12px; }
+.tg:checked ~ .toggle::before { display: none; }
+.tg:checked ~ .toggle .t-open { display: none; }
+.tg:checked ~ .toggle .t-close { display: inline; }
+.tg:checked ~ .more .summary-text { margin: 0 0 10px; font-size: 13.5px; line-height: 1.55; }
+.tg:checked ~ .more .discussion { margin-top: 10px; padding-top: 10px; font-size: 13px; line-height: 1.55; }
+.tg:checked ~ .more .impact { margin-top: 10px; padding: 8px 10px; border-radius: 10px; font-size: 13px; line-height: 1.55; }
+.tg:checked ~ .more .link { margin-top: 10px; font-size: 13px; }
+.tg:checked ~ .more .toggle-bottom { display: block; margin-top: 12px; padding: 10px 0 4px; border-top: 1px dashed var(--line); color: var(--green); font-size: 12.5px; font-weight: 700; text-align: center; cursor: pointer; }
+.grid > .card:has(.tg:checked) { grid-column: 1 / -1; padding: 13px 12px; order: var(--ord-open); }
+}
+}
+
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">DAILY AI BRIEF · 正式版</div>
+      <h1>AI 早报</h1>
+      <p class="date">2026 年 12 月 4 日 · 周五 · <a class="archive-link" href="./">往期日报 →</a></p>
+      <p class="lead">给不懂技术、但想跟上 AI 的人：今天大家主要在聊什么，以及这些变化为什么值得关心。</p>
+      <div class="hero-tags"><span>OpenAI 营收</span><span>Anthropic 进纳指</span><span>黄仁勋听证</span><span>加密与比特币</span><span>抖音 CLI</span></div>
+    </header>
+
+    <section class="summary">
+      <h2>今天先看这 3 件事</h2>
+      <ol>
+        <li><strong>OpenAI 营收遇阻，Anthropic 将进纳指。</strong> WSJ 称 OpenAI 年化收入停滞 500 亿美元较目标低近两成，Anthropic 将于 12 月 21 日纳入纳斯达克 100 指数。</li>
+        <li><strong>黄仁勋作证受挫，核机密许可被撤。</strong> 参议院听证会遭两党批失去信誉，能源部撤其最高级安全许可，特朗普松口称有权撤回支持。</li>
+        <li><strong>AI 引发加密震荡，比特币跌破 5.1 万。</strong> 加密市场担忧 AI 威胁单日暴跌，Chrome 与 Cloudflare 均提前淘汰旧加密及后量子迁移时间表。</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>平台热帖</h2><span>12 条 · 英文媒体 2 · 微博 2 · AI Hot 3 · 知乎 2 · X 2 · 即刻 1</span></div>
+      <div class="grid">
+        <article class="card" id="ap0" style="--ord:0;--ord-open:-3">
+          <input type="checkbox" class="tg" id="cp0" hidden>
+          <div class="card-top"><span class="badge media">英文媒体</span><span class="meta">AI Hot 评分 79 · WSJ 爆料发酵</span></div>
+          <h3>OpenAI 年化收入停滞在 500 亿美元、较内部预期低近 20%，IPO 推迟之际融资也遇冷</h3>
+          <p class="author">The Decoder（转述 The Wall Street Journal） · 2026-12-04 19:23 CST</p>
+          <label class="toggle" for="cp0"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">据 The Decoder 转述《华尔街日报》报道，OpenAI 截至 11 月底的年化收入为 500 亿美元，与两个月前基本持平，较内部第四季度预期低近 20%，主因 GPT-6.2 推出后反响平淡，未能延续 9 月 GPT-6 发布后的销售增速。OpenAI 至 2030 年已承诺约 7,500 亿美元算力支出，正计划扩大 ChatGPT 内广告业务（称该业务年化收入已达 30 亿美元）。量子位另援引《金融时报》与彭博社报道称，OpenAI 将本轮融资目标从 300 亿美元降至 200 亿美元、目标估值从 1.4 万亿美元下调至 1.25 万亿美元，截至 11 月仅到位 110 亿美元并不得不延长认购期，原定今年 IPO 已推迟至 2027 年上半年。</p>
+            <div class="discussion"><strong>讨论点：</strong>财务健康度对比成为市场焦点：量子位援引财报披露，OpenAI 第三季度计入股权激励后的营业亏损约 135 亿美元，而竞争对手 Anthropic 同期营业亏损仅为 5.67 亿美元。OpenAI 官方回应称第三季度企业业务年化运行率翻倍，但资本市场明显开始用公开市场标尺审视烧钱换增长的回报率。注：WSJ 与 FT 原文受付费墙限制，以上数字均据公开转述整理。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>大模型竞争已从“比谁参数大、会开发布会”彻底进入“算营收和亏损账”阶段。做 AI 产品或商业化运营的人，接下来会被更频繁地追问留存率、付费转化和单客毛利，ChatGPT 广告业务扩容也意味着 AI 对话流里的商业流量玩法值得提前观察。</p>
+            <a class="link" href="https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/" target="_blank" rel="noopener noreferrer">阅读报道 →</a>
+            <label class="toggle-bottom" for="cp0">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap1" style="--ord:2;--ord-open:-1">
+          <input type="checkbox" class="tg" id="cp1" hidden>
+          <div class="card-top"><span class="badge weibo">微博</span><span class="meta">0 转发 · 0 评论 · 0 赞（IT 之家同步播报）</span></div>
+          <h3>Anthropic 将于 12 月 21 日纳入纳斯达克 100 指数，IPO 后股价首次突破 100 美元</h3>
+          <p class="author">极客公园（援引 IT 之家） · 2026-12-04 17:00 CST</p>
+          <label class="toggle" for="cp1"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">当地时间 12 月 3 日，纳斯达克宣布人工智能公司 Anthropic 将成为纳斯达克 100 指数成分股。此次纳入依据指数编制规则中的快速纳入机制，将于 12 月 21 日开盘前正式生效，包括其他调整在内的完整名单将于 12 月 11 日收盘后公布。此前在当地时间 11 月 30 日，Anthropic 股价单日大涨 15.9%，IPO 以来首次突破 100 美元。</p>
+            <div class="discussion"><strong>讨论点：</strong>纳斯达克 100 指数是全球科技股的重要风向标，纳入后大批跟踪该指数的被动基金将自动配置其股票。据 The Decoder 与量子位报道，Anthropic 此前以约 1.5 万亿美元估值完成上市并融资 810 亿美元，如今迅速入主核心指数，让原本还在一级市场募资的同行多了一把公开市场定价的尺子。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>头部分叉进一步明朗：靠企业级编码与办公生产力落地跑通现金流的 AI 公司，正在拿到主流金融市场认可；对求职或选型合作的从业者来说，选平台、押生态时“商业化造血能力”比单纯融资额更重要。</p>
+            <a class="link" href="https://m.weibo.cn/status/5372447660181394" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp1">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap2" style="--ord:4;--ord-open:1">
+          <input type="checkbox" class="tg" id="cp2" hidden>
+          <div class="card-top"><span class="badge media">英文媒体</span><span class="meta">AI Hot 评分 81 · 知乎热榜第 21（83 万热度）</span></div>
+          <h3>黄仁勋参议院听证会遭两党痛批“失去信誉”，能源部撤其核机密许可、特朗普松口</h3>
+          <p class="author">TechCrunch · 2026-12-04 08:35 CST</p>
+          <label class="toggle" for="cp2"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">TechCrunch 报道，英伟达 CEO 黄仁勋当地时间 12 月 3 日在参议院银行委员会接受约 3 小时质询，这是他本周第二次赴国会作证（周二在众议院作证近 12 小时）。听证会上他承认存在芯片走私，但否认公司知情销售，并解释英伟达已于 2025 年 6 月将涉案方 Megaspeed 列入禁售名单；共和党参议员 Pete Ricketts 当场斥责其回应含糊、“你不具备信誉，我一个字都不信”。同日《纽约时报》与 CNN 陆续爆出（据微博与知乎热榜转述）：特朗普受访称共和党可“自由”调查黄仁勋，若出现新信息自己“有权撤回支持”且“很容易改变主意”；美国能源部近日也已撤销黄仁勋 2019 年获得的最高级 Q 级核机密安全许可。</p>
+            <div class="discussion"><strong>讨论点：</strong>知乎热榜“黄仁勋再次离职概率飙升”冲上第 21 位（83 万热度），援引财闻海外资讯称预测平台 Polymarket 上押注他今年底离开英伟达 CEO 岗位的概率升至近 12%、明年底达 41%；民主党参议员沃伦甚至喊话“也许是时候拆分英伟达了”。英伟达周四晚声明强调黄仁勋本周累计作证 15 小时、总法律顾问另作证 10 小时，并推出 Fleet Intelligence 芯片追踪技术及全球情报团队强化出口合规。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>当芯片龙头CEO的个人政治风险与供应链合规危机叠加，下游云厂商和 AI 公司的算力交付与采购预期会更不稳定。做国内业务或出海 AI 产品的团队，接下来选算力底座时把多云与国产芯片备选方案纳入预案会更稳妥（本报推测）。</p>
+            <a class="link" href="https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/" target="_blank" rel="noopener noreferrer">阅读报道 →</a>
+            <label class="toggle-bottom" for="cp2">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap3" style="--ord:6;--ord-open:3">
+          <input type="checkbox" class="tg" id="cp3" hidden>
+          <div class="card-top"><span class="badge aihot">AI Hot</span><span class="meta">AI Hot 评分 74 · 4 家媒体同步报道</span></div>
+          <h3>AI 编程公司 Cognition 融资超 30 亿美元、估值跃升至 780 亿美元，Devin 年化营收破 14 亿美元</h3>
+          <p class="author">Cognition 官方博客（经 AI Hot 收录） · 2026-12-03 20:00 CST</p>
+          <label class="toggle" for="cp3"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">AI 编程智能体 Devin 母公司 Cognition 宣布完成超 30 亿美元融资，估值达到 780 亿美元，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 和 Avenir 领投。官方披露自 9 月上一轮融资以来，Devin 日均合并代码请求（PR）增长 95%，年化营收运行率从近 9 亿美元增至超 14 亿美元，单次任务成本最高降低 40%；其中花旗集团已在 1.4 万名工程师中部署 Devin，节省 30% 技术供应商支出，Gap 上线不到 3 个月挽回数百万美元因系统宕机损失的销售额。</p>
+            <div class="discussion"><strong>讨论点：</strong>即刻博主明浩感叹，同一晚模型推理平台 Baseten 也传出以 300 亿美元估值融资 30 亿美元（5 个月前为 130 亿），Cognition 3 个月前估值还是 480 亿（注：Baseten 数据及前轮估值数字均为博主转述，本报未单独核实）。相比单纯聊天工具，能直接交付代码并量化省钱比例的企业级智能体，依然能拿到天价估值。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>大企业采购 AI 的算账方式非常直接：帮业务省下 30% 外包预算、挽回宕机损失就能迅速批预算。运营和增长岗位用 AI 做内部提效时，也应该优先挑这种能直接对齐“省了多少工时或挽回多少转化”的场景。</p>
+            <a class="link" href="https://cognition.com/blog/cognition-at-78b" target="_blank" rel="noopener noreferrer">阅读公告 →</a>
+            <label class="toggle-bottom" for="cp3">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap4" style="--ord:8;--ord-open:5">
+          <input type="checkbox" class="tg" id="cp4" hidden>
+          <div class="card-top"><span class="badge zhihu">知乎</span><span class="meta">知乎热榜第 22 · 80 万热度</span></div>
+          <h3>AI 威胁加密疑云引发市场震动：比特币一度跌破 5.1 万美元，Chrome 与 Cloudflare 紧急提前迁移</h3>
+          <p class="author">知乎热榜问题（综合新华社、The Decoder 等） · 采集时在榜</p>
+          <label class="toggle" for="cp4"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">继昨日美国国家安全局（NSA）与八大科技巨头警告 AI 威胁加密体系后，今天市场与互联网底座出现实质反应。知乎热榜援引新华社消息称，受 AI 破解加密风险担忧影响，比特币、以太币等加密资产 3 日暴跌，比特币一度跌破每枚 5.1 万美元关口，较前一日收盘价一度下跌近 9,000 美元。The Decoder 援引《金融时报》报道指出，此次警报源于 OpenAI 与 Anthropic 的未发表研究（NSA 曾要求两家暂停研究），影响的是其他在用加密算法，网站与网银常用的 RSA-2048 尚未受影响。</p>
+            <div class="discussion"><strong>讨论点：</strong>安全基础设施厂商已开始收紧时间表：网络安全专家 tombkeeper 在微博援引 Google 声明指出，Chrome 将自 2027 年 3 月 15 日起停止信任采用 ECDSA P-256 椭圆曲线算法的证书颁发机构（CA）密钥；微博博主梁赛也提到 Cloudflare 将后量子密码（即能抵抗下一代破解算力的加密标准）迁移工作从 2029 年提前至 2027 年。马斯克则在 X 发帖安抚称，银行账户和加密货币“目前没有面临立即风险”。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>这不只是币圈波动，凡是有自有网站、App 或企业后台的团队，2027 年前都会面临一轮底层的 HTTPS 证书与密钥升级。运营平时做活动落地页、小程序或独立站，记得提前提醒研发同学核对证书合规排期。</p>
+            <a class="link" href="https://www.zhihu.com/question/2111883422478099200" target="_blank" rel="noopener noreferrer">查看问题 →</a>
+            <label class="toggle-bottom" for="cp4">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap5" style="--ord:10;--ord-open:7">
+          <input type="checkbox" class="tg" id="cp5" hidden>
+          <div class="card-top"><span class="badge weibo">微博</span><span class="meta">0 转发 · 1 评论 · 1 赞（X 与微博同步热议）</span></div>
+          <h3>马斯克股东大会推机器人“明年 Q4 量产”，旗下 Terafab 拟斥 400 亿美元买百台光刻机</h3>
+          <p class="author">极客公园（援引华尔街见闻、IT 之家） · 2026-12-04 12:25 CST</p>
+          <label class="toggle" for="cp5"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">据极客公园援引华尔街见闻及 The Information 报道，马斯克旗下半导体合资企业 Terafab 正在接洽向 ASML 采购约 100 台 EUV 光刻机（极紫外光刻机，造最先进芯片的核心设备），计划 2030 年前交付，按单台约 4 亿美元估算总规模高达 400 亿美元；但 ASML 2025 年全球仅交付 48 台 EUV，对这一激进计划持怀疑态度，且首台测试线设备已从 2026 年底推迟至 2027 年初交付。同日在特斯拉得州年度股东大会上，马斯克预计 Optimus 人形机器人将在 2027 年第四季度投入规模化生产，长期或占特斯拉收入的 80%。</p>
+            <div class="discussion"><strong>讨论点：</strong>博主宝玉（@dotey）也转述马斯克在股东大会上立下“加速走向极度富足（AAA）”的新口号，声称要靠超级智能与实体机器人合流化解美国财政赤字。不过无论是 100 台光刻机还是几乎全自研零件的机器人量产，供应链和交付周期仍是最大悬念。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>马斯克把故事从“电动车”彻底讲向“AI + 芯片自造 + 实体机器人”。内容与行业观察者看相关消息时，注意区分“股东大会远期愿景”和“供应链实际交付节奏”（比如 ASML 年产能仅几十台），不要把意向需求当成已落地的产能。</p>
+            <a class="link" href="https://m.weibo.cn/status/5372378667291775" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp5">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap6" style="--ord:12;--ord-open:9">
+          <input type="checkbox" class="tg" id="cp6" hidden>
+          <div class="card-top"><span class="badge aihot">AI Hot</span><span class="meta">AI Hot 评分 79 · 5 家信源同时报道</span></div>
+          <h3>MiniMax 发布旗舰模型 M4：2.74 万亿参数，用国产算力跑出追平 GB300 的吞吐</h3>
+          <p class="author">MiniMax 官方博客（经 AI Hot 收录） · 2026-12-04 20:00 CST</p>
+          <label class="toggle" for="cp6"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">MiniMax 正式发布原生多模态旗舰大模型 M4，总参数 2.74 万亿、每 token 激活 660 亿参数、支持 100 万 token 上下文，并承诺完成安全评测后开源权重。据数字生命卡兹克与微博博主梁赛引述其技术报告《MiniMax M4: 算力约束下的智能前沿》，团队通过稀疏注意力与把部分显存需求转存到固态硬盘（MFlashKV）的架构设计，在单卡显存容量和带宽仅为英伟达 GB300 一半、FP8 算力仅五分之一的华为昇腾 950DT 上，于单用户 100 tps 条件下跑出单卡每秒 1,589 token 的解码吞吐，追平跑在 GB300 上的 DeepSeek V4 Pro（1.6T）。</p>
+            <div class="discussion"><strong>讨论点：</strong>国内 AI 圈今天刷屏讨论 M4。即刻博主歸藏实测用 M4 一次生成不依赖外部资源的交互式 3D 磁带录音机；橘 AI 评价它有望成为今年最好的开源模型；莫唯书 Mark 则认为这是对“拿不到顶级英伟达芯片就做不出好模型”论调的一次有力反击。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>国产模型正在把“算力受限”倒逼成低成本推理优势，前端页面、3D 交互演示与长程编码效果已经能直接打高端局。做 AI 应用或创意落地的团队，可以用它低成本试错原型或批量生成交互页面。</p>
+            <a class="link" href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener noreferrer">阅读公告 →</a>
+            <label class="toggle-bottom" for="cp6">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap7" style="--ord:14;--ord-open:11">
+          <input type="checkbox" class="tg" id="cp7" hidden>
+          <div class="card-top"><span class="badge aihot">AI Hot</span><span class="meta">AI Hot 评分 75 · 知乎第 13（115 万热度）</span></div>
+          <h3>阿里千问开源 Qwen4-35B-A3B：18GB 内存本地可跑，单任务成本降至约 1/6</h3>
+          <p class="author">The Decoder &amp; Hugging Face（经 AI Hot 收录） · 2026-12-04 18:17 CST</p>
+          <label class="toggle" for="cp7"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">阿里千问开源 Qwen4 家族首个小尺寸多模态混合专家（MoE）模型 Qwen4-35B-A3B，总参数 350 亿、每步推理仅激活 30 亿参数（Hugging Face 博客按口径列为约 38 亿激活并附带嵌入参数），原生支持 100 万 token 上下文与文本、图像、视频输入，采用 Apache 2.0 开源协议。据独立评测机构 Artificial Analysis 数据，该模型以 25 分成为 1500 亿参数以下最智能模型，单任务成本 0.55 美元，约为上一代 Qwen3.8-27B（3.53 美元）的六分之一。</p>
+            <div class="discussion"><strong>讨论点：</strong>模型一发布便获得 Hugging Face、vLLM 和 SGLang 首日适配，X 博主 op7418 转发 Unsloth 量化方案称 18GB 内存的 Mac 设备就能本地部署，SGLang 在 RTX 5090 上实测解码速度达每秒 512.1 token；话题也冲上知乎热榜第 13 位（115 万热度）。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>16G/18G 内存的普通笔记本就能本地跑百万上下文多模态模型，意味着很多内部敏感文档摘要、企业知识库问答不用再花钱调云端大接口，小团队搭私有工作流的门槛又降了一大截。</p>
+            <a class="link" href="https://the-decoder.com/alibabas-new-open-qwen-model-runs-tasks-for-0-55-roughly-6x-cheaper-than-its-predecessor/" target="_blank" rel="noopener noreferrer">阅读报道 →</a>
+            <label class="toggle-bottom" for="cp7">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap8" style="--ord:16;--ord-open:13">
+          <input type="checkbox" class="tg" id="cp8" hidden>
+          <div class="card-top"><span class="badge x">X</span><span class="meta">91 回复 · 53 转帖 · 326 喜欢 · 4.67 万观看</span></div>
+          <h3>抖音开放官方 CLI 工具：AI Agent 扫码即可代发作品、互动评论与导出数据</h3>
+          <p class="author">歸藏（@op7418） · 2026-12-04 12:17 CST</p>
+          <label class="toggle" for="cp8"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">X 博主歸藏（在即刻同步发文获 41 赞）发现抖音开放平台推出官方命令行工具，接入后可让 AI Agent 直接替账号完成作品分析、视频投稿、评论互动及粉丝关系查看。据 IT 之家核实，抖音开放平台于 12 月 3 日宣布开放抖音 CLI、AI 分身 CLI 和兴趣卡 CLI 三项能力，优先支持 Codex、豆包等 Agent；目前仅限个人账号，单次扫码授权有效期 1 天，授权后工具可读取浏览记录、搜索历史与互动数据。</p>
+            <div class="discussion"><strong>讨论点：</strong>歸藏随后给自己的 Agent 装上工具实测，直言即使不用来自动发帖，光是用它定时导出后台数据、做账号维护就省掉大量重复导出操作；但他也提醒，走该官方渠道发布的内容实名可控且“一定会被打标记”。即刻评论认为官方工具至少划清了合规边界，比外挂脚本更安全。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>这是国内头部内容平台首次正面把账号运营接口开放给 AI Agent。做自媒体矩阵、新媒体数据复盘的运营同学，可以把日常导数据、统计自家作品互动记录交给 Agent 定时跑；但自动发内容和评论仍要谨慎，避免因 AI 标记影响推荐或触碰实名风控。</p>
+            <a class="link" href="https://x.com/op7418/status/2128705222373769363" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp8">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap9" style="--ord:18;--ord-open:15">
+          <input type="checkbox" class="tg" id="cp9" hidden>
+          <div class="card-top"><span class="badge zhihu">知乎</span><span class="meta">知乎热榜第 4 · 187 万热度</span></div>
+          <h3>明星 AI 融图被实锤未授权盗用原图，谢娜合作摄影师公开道歉并下架作品</h3>
+          <p class="author">知乎热榜问题 · 采集时在榜</p>
+          <label class="toggle" for="cp9"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">原图作者发现艺人谢娜发布的 AI 推文图片直接沿用了其摄影作品的机位、场景、构图与人物姿态作为基底进行 AI 融图合成，且事前未获任何授权，随即发文维权并表示“不反对 AI 内容，但应尊重原创拍摄”。随后涉事摄影师公开发文向博主 @王燃Rann、原作品创作者及谢娜团队致歉，承认制作时对参考素材来源和授权审核不够严谨，已第一时间联系下架删除争议图片，并表示会主动沟通妥善处理授权事宜。</p>
+            <div class="discussion"><strong>讨论点：</strong>话题冲上知乎热榜第 4 位，引发“用别人摄影作品垫图（图生图）算不算盗图”的热烈讨论。在社交媒体时代，艺人或品牌方发“AI 创意营业图”本是为了省时吸睛，一旦底图授权没过关，反而演变成公关翻车。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>对所有内容、社媒和品牌运营来说这是一记警钟：用 AI 做图生图、风格迁移或海报参考时，千万不要直接拿网图或博主摄影作当垫图底稿。上线前做好版权溯源，或者用无版权风险的自拍素材与合规图库，比事后下架道歉省心得多。</p>
+            <a class="link" href="https://www.zhihu.com/question/2111546754600657400" target="_blank" rel="noopener noreferrer">查看问题 →</a>
+            <label class="toggle-bottom" for="cp9">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap10" style="--ord:20;--ord-open:17">
+          <input type="checkbox" class="tg" id="cp10" hidden>
+          <div class="card-top"><span class="badge x">X</span><span class="meta">26 回复 · 4 转帖 · 27 喜欢 · AI Hot 评分 51</span></div>
+          <h3>盖洛普 2,500 名雇主调查：68% 称 AI 改变初级岗位要求，但“会用 AI 工具”排在末位</h3>
+          <p class="author">Rohan Paul（@rohanpaul_ai） · 2026-12-04 14:28 CST</p>
+          <label class="toggle" for="cp10"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">Lumina 基金会与盖洛普（Gallup）联合发布对 2,500 名美国招聘决策者的调查显示，68% 的雇主认为 AI 已经改变了初级岗位的招聘要求。但在评估初级员工能力时，“有效使用 AI 工具”仅以 30% 的比例排在重要性最末位；排在最前面的是沟通能力（83%）和批判性思维（68%），其中批判性思维也是 48% 雇主最难招到的稀缺能力。分行业看，对 AI 工具能力要求最高的是信息业（46%）、金融（36%）和制造业（35%）。</p>
+            <div class="discussion"><strong>讨论点：</strong>这份数据给“人人必学提示词就能保住工作”的热潮泼了点冷水：工具操作大家学得很快，越容易普及的技能越难成为核心竞争力；反倒是搞清楚“问什么问题、怎么判断 AI 给的结果靠不靠谱”，成了招聘方最缺的硬能力。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>正在求职或带团队的互联网人，简历和面试里不要只堆“我会用某某 AI 工具”，更重要的是讲清楚你如何用判断力和业务沟通去拆解问题、核实 AI 产出并做出正确决策。</p>
+            <a class="link" href="https://x.com/rohanpaul_ai/status/2128738080710627351" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp10">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap11" style="--ord:22;--ord-open:19">
+          <input type="checkbox" class="tg" id="cp11" hidden>
+          <div class="card-top"><span class="badge jike">即刻</span><span class="meta">26 赞 · 8 评论 · 6 转发</span></div>
+          <h3>即刻热议个人 Agent 商业化两难：“消除信息不对称”难与商家激励兼容</h3>
+          <p class="author">梦琪_Monica · 2026-12-04 10:17 CST</p>
+          <label class="toggle" for="cp11"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">即刻创作者梦琪_Monica 在收听创业公司 Instinct 创始人对谈后提出两个判断：其一，Personal Agent（个人智能体）是典型的“负向体验（bad case）驱动”生意，各家要做的核心动作高度重合，胜负关键不是炫技差异化，而是尽量别出错、守住用户信任；其二，不同于上一代互联网广告平台能靠“商家把内容做好换更多流量”实现平台与商家的“激励兼容”，Agent 交易的本质是替用户消除信息不对称、挑出真正性价比最高的选择，这让商家很难通过额外付费或包装来拿到优势。</p>
+            <div class="discussion"><strong>讨论点：</strong>她进一步分析，如果 Agent 为了商业化逼商家给更低价会有地板价限制，搞价格歧视又会直接毁掉用户对 Agent“公正可靠”的信任；因此除非平台体量做到美团外卖那样的基础设施级别，让商家被迫卷入，否则 Agent 交易双边市场短期内很难跑顺。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做 AI 产品策划或商业化的从业者，如果产品定位是“帮用户做消费决策的个人助手”，在设计变现模式时务必警惕“收商家推广费”与“用户信任”的冲突；先靠低出错率攒下真实高频使用，比过早画商业化大饼更现实。</p>
+            <a class="link" href="https://m.okjike.com/originalPosts/6b1222ce898b555daca47934" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp11">收起 ▴</label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>GitHub 新鲜项目</h2><span>3 个 · 今日 Trending</span></div>
+      <div class="grid cols-3">
+        <article class="card" id="ar0" style="--ord:0;--ord-open:-3">
+          <input type="checkbox" class="tg" id="cr0" hidden>
+          <div class="card-top"><span class="badge github">GitHub</span><span class="meta">20,194 stars · 今日 +291</span></div>
+          <h3>andrewyng/openworker</h3>
+          <p class="author">Python</p>
+          <p class="tagline">吴恩达团队开源的日常办公 AI Agent 桌面应用与开发套件（Harness SDK，即智能体运行与安全控制底座），内置会议准备、日程协调、故障排查等能力。</p>
+          <label class="toggle" for="cr0"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">吴恩达团队开源的日常办公 AI Agent 桌面应用与开发套件（Harness SDK，即智能体运行与安全控制底座），内置会议准备、日程协调、故障排查等能力。</p>
+            <div class="discussion"><strong>为什么值得看：</strong>总星标突破 2 万且今日新增 291 星，既提供非技术人员直接下载的桌面端，也展示了一套关键安全设计：把敏感密钥自动脱敏，并在 Agent 想重启服务等高风险操作前强制拦截等待人工确认。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做业务支持、项目协同或产品设计的运营同学，可以直接体验它的桌面端工作流，并借鉴其“关键动作人工二次确认”的交互设计来降低团队用 Agent 误操作风险。</p>
+            <a class="link" href="https://github.com/andrewyng/openworker" target="_blank" rel="noopener noreferrer">打开项目 →</a>
+            <label class="toggle-bottom" for="cr0">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ar1" style="--ord:2;--ord-open:-1">
+          <input type="checkbox" class="tg" id="cr1" hidden>
+          <div class="card-top"><span class="badge github">GitHub</span><span class="meta">16,753 stars · 今日 +222</span></div>
+          <h3>thesysdev/openui</h3>
+          <p class="author">TypeScript</p>
+          <p class="tagline">生成式用户界面（Generative UI）的开放标准，让大模型不再只输出纯文字，而是按统一规范直接生成可交互的表格、表单、图表和业务卡片。</p>
+          <label class="toggle" for="cr1"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">生成式用户界面（Generative UI）的开放标准，让大模型不再只输出纯文字，而是按统一规范直接生成可交互的表格、表单、图表和业务卡片。</p>
+            <div class="discussion"><strong>为什么值得看：</strong>近期 Agent 产品越来越强调“直接交付可操作界面而非聊天框回复”，该项目今天日增 222 星，帮开发团队省去为每个 AI 回答手写前端页面的成本。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做 AI 产品或数据工具运营时，可以让产品和研发参考这套标准，把原本纯文字的客服问答、数据报表升级成直接能点选下单、筛选查看的交互卡片。</p>
+            <a class="link" href="https://github.com/thesysdev/openui" target="_blank" rel="noopener noreferrer">打开项目 →</a>
+            <label class="toggle-bottom" for="cr1">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ar2" style="--ord:4;--ord-open:1">
+          <input type="checkbox" class="tg" id="cr2" hidden>
+          <div class="card-top"><span class="badge github">GitHub</span><span class="meta">31,108 stars · 今日 +102</span></div>
+          <h3>Infisical/infisical</h3>
+          <p class="author">TypeScript</p>
+          <p class="tagline">开源安全基础设施平台，用来在同一个后台集中管理密钥、数字证书、特权访问以及 AI Agent 的外部账号调用权限。</p>
+          <label class="toggle" for="cr2"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">开源安全基础设施平台，用来在同一个后台集中管理密钥、数字证书、特权访问以及 AI Agent 的外部账号调用权限。</p>
+            <div class="discussion"><strong>为什么值得看：</strong>今天 Chrome 提前淘汰旧加密证书、抖音官方 CLI 开放 Agent 授权，让“怎么安全管好密钥和 Agent 权限”变成刚需；该项目总星标超 3.1 万并持续登榜。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>当团队开始给多个 AI 助手接入飞书、抖音、数据库或测试后台账号时，尽早督促技术同学用统一工具管好 API 密钥和过期时间，避免一个工具出错导致全盘账号泄露。</p>
+            <a class="link" href="https://github.com/Infisical/infisical" target="_blank" rel="noopener noreferrer">打开项目 →</a>
+            <label class="toggle-bottom" for="cr2">收起 ▴</label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="takeaway">
+      <h2>今日观察</h2>
+      <div class="takeaway-grid">
+        <div class="takeaway-item"><span>01</span><p><strong>资本市场从“听故事”转入“算现金流”。</strong> OpenAI 营收低于预期且融资缩水推迟上市，Anthropic 却即将纳入纳斯达克 100 指数，Cognition 凭 14 亿美元年化营收拿下 780 亿美元估值；投资人不再为纯粹的大规模烧钱买单，能证明客户续费与 ROI 的产品才能拿高溢价。</p></div>
+        <div class="takeaway-item"><span>02</span><p><strong>算力博弈倒逼效率创新，端侧与开源同步下沉。</strong> 黄仁勋在国会遭遇两党质疑、核机密许可被撤，海外芯片合规风险加剧；而国内 MiniMax M4 用国产卡在特定架构下追平顶级算力吞吐，千问 Qwen4 小模型让 18GB 内存本就能本地跑 1M 上下文，算力约束正催生更务实的工程突围。</p></div>
+        <div class="takeaway-item"><span>03</span><p><strong>Agent 接管账号权限，但底线规则正在快速立起。</strong> 抖音开放 CLI 让 Agent 直接读写账号数据与互动，与此同时 Chrome 与 Cloudflare 提前后量子密码迁移、明星 AI 融图因未授权被迫致歉下架；工具越深入真实业务与创作，授权边界、版权溯源和人工批判性把关就越值钱。</p></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>数据采集时间：2026-12-04 20:52 CST · 时间窗口：2026-12-03 20:52 至 2026-12-04 20:52（北京时间） · <a class="archive-link" href="./">查看往期日报 →</a></p>
+      <p>说明：X、微博、知乎、即刻内容均来自公开帖子；AI Hot（aihot.news 官方接口）、aihot.today、GitHub Trending 为公开页面或接口。本期 X 账号 @deepseek_ai、@xAI、@AnthropicAI，微博潘乱，以及即刻阑夕过去 24 小时无新帖（置顶帖不计）。《华尔街日报》原文返回 401 拒绝自动访问、《金融时报》受付费墙限制，OpenAI 营收与融资细节及后量子研究背景依据 The Decoder 与量子位公开转述整理；黄仁勋 Q 级许可撤销与特朗普受访细节依据微博博主与知乎热榜对 CNN、《纽约时报》的公开转述；马斯克拟采购光刻机及 Chrome 停信 ECDSA P-256 细节（Google 安全博客正文仅提取到导语）分别依据极客公园与微博专家 tombkeeper 转述；Baseten 融资与前轮估值数字为即刻博主转述，本报未单独核实；GitHub 项目说明依据公开页面元数据与官网摘要整理。小红书需要登录，未纳入。互动数为采集时页面显示值。本报只报道市场事实与出处，不构成任何投资建议。</p>
+    </footer>
+  </main>
+  <script>
+  // 点卡片底部的“收起”：收起后把页面滚回这张卡片，免得跳到不相干的位置（没有这段脚本也能收起，只是不会自动滚回）
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".toggle-bottom");
+    if (b) setTimeout(function () { b.closest("article").scrollIntoView({ block: "start" }); }, 0);
+  });
+  </script>
+</body>
+</html>
