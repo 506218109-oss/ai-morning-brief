@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 早报 · 2026-12-06</title>
+  <style>
+:root {
+--ink: #171717; --muted: #6b7280; --paper: #f5f2ea; --card: #fff;
+--line: #e7e2d8; --jike: #f5c542; --zhihu: #1772f6; --x: #111;
+--weibo: #ff8200; --green: #0f766e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; line-height: 1.7; }
+a { color: inherit; }
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 18px 56px; }
+.hero { position: relative; overflow: hidden; background: #111827; color: #fff; border-radius: 28px; padding: 42px; box-shadow: 0 20px 50px rgba(17,24,39,.16); }
+.hero::after { content: ""; position: absolute; width: 360px; height: 360px; right: -90px; top: -150px; background: radial-gradient(circle, rgba(245,197,66,.58), rgba(245,197,66,0) 68%); }
+.eyebrow { position: relative; z-index: 1; color: #f5c542; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; }
+.hero h1 { position: relative; z-index: 1; margin: 12px 0 4px; font-size: clamp(38px, 7vw, 72px); line-height: 1.05; letter-spacing: -.04em; }
+.date { position: relative; z-index: 1; margin: 0 0 18px; color: #d1d5db; font-size: 15px; }
+.date .archive-link { color: #f5c542; text-decoration: none; font-weight: 600; }
+.date .archive-link:hover, footer .archive-link:hover { text-decoration: underline; }
+footer .archive-link { color: var(--green); text-decoration: none; font-weight: 600; }
+.lead { position: relative; z-index: 1; max-width: 760px; margin: 0; color: #f3f4f6; font-size: 17px; }
+.hero-tags { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.hero-tags span { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); padding: 5px 11px; border-radius: 999px; font-size: 13px; }
+section { margin-top: 34px; }
+h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.section-head span { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.section-head h2 { white-space: nowrap; flex-shrink: 0; }
+.summary { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px 26px; box-shadow: 0 8px 26px rgba(23,23,23,.05); }
+.summary h2 { margin-bottom: 12px; }
+.summary ol { margin: 0; padding-left: 22px; }
+.summary li { margin: 8px 0; }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: start; }
+.grid.cols-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.grid.six { grid-template-columns: repeat(6,minmax(0,1fr)); }
+.grid.six > .card { grid-column: span 3; }
+.grid.six > .card.third { grid-column: span 2; }
+.card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: 0 8px 24px rgba(23,23,23,.045); }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800; color: #111; background: #e5e7eb; white-space: nowrap; }
+.badge.jike { background: var(--jike); }
+.badge.zhihu { background: var(--zhihu); color: #fff; }
+.badge.x { background: var(--x); color: #fff; }
+.badge.weibo { background: var(--weibo); color: #fff; }
+.badge.github { background: #24292f; color: #fff; }
+.badge.aihot { background: #ef4444; color: #fff; }
+.badge.media { background: #6d28d9; color: #fff; }
+.meta { color: var(--muted); font-size: 12px; text-align: right; }
+.card h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.4; letter-spacing: -.015em; }
+.author { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+.summary-text { margin: 0 0 14px; color: #333; }
+.discussion { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); color: #444; font-size: 14px; }
+.discussion strong { color: var(--green); }
+.toggle, .toggle-bottom, .tagline { display: none; }
+.more { display: flex; flex-direction: column; }
+.impact { margin: 12px 0 0; padding: 10px 12px; background: #f0fdf4; border-radius: 12px; color: #14532d; font-size: 14px; }
+.impact strong { color: #15803d; }
+.link { display: inline-block; margin-top: 14px; color: #0f766e; font-weight: 700; text-decoration: none; font-size: 14px; }
+.link:hover { text-decoration: underline; }
+.takeaway { background: #0f766e; color: #fff; border-radius: 24px; padding: 26px; }
+.takeaway h2 { color: #fff; }
+.takeaway-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 18px; }
+.takeaway-item { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 16px; }
+.takeaway-item span { display: block; color: #a7f3d0; font-size: 12px; font-weight: 800; letter-spacing: .12em; margin-bottom: 8px; }
+.takeaway-item p { margin: 0; color: #ecfdf5; font-size: 14px; }
+footer { margin-top: 28px; color: var(--muted); font-size: 12px; text-align: center; }
+@media (max-width: 760px) {
+.page { padding: 12px 10px 36px; }
+.hero { padding: 20px 16px; border-radius: 20px; }
+.hero h1 { margin: 8px 0 4px; font-size: 32px; }
+.date { margin: 0 0 10px; font-size: 13.5px; }
+.lead { font-size: 14px; line-height: 1.55; }
+.hero-tags { gap: 5px; margin-top: 12px; }
+.hero-tags span { padding: 3px 8px; font-size: 11.5px; line-height: 1.35; }
+section { margin-top: 18px; }
+.summary { padding: 14px 12px; border-radius: 18px; }
+.summary h2 { font-size: 18px; margin-bottom: 6px; }
+.summary ol { padding-left: 16px; }
+.summary li { margin: 5px 0; font-size: 13.5px; line-height: 1.55; }
+.section-head { flex-direction: column; align-items: flex-start; gap: 1px; margin-bottom: 8px; }
+.section-head h2 { font-size: 18px; }
+.section-head span { white-space: normal; font-size: 11.5px; line-height: 1.4; }
+.takeaway-grid { grid-template-columns: 1fr; }
+/* 兜底：不支持 :has() 的旧浏览器，保持单列完整卡片 */
+.grid, .grid.cols-3, .grid.six { grid-template-columns: 1fr; }
+.grid.six > .card, .grid.six > .card.third { grid-column: auto; }
+.card { padding: 13px 12px; }
+}
+@supports selector(:has(*)) {
+@media screen and (max-width: 760px) {
+/* 手机：两列“标题卡”，点一下在原位展开成整行看全文 */
+html { overflow-anchor: none; }
+.grid, .grid.cols-3, .grid.six { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; grid-auto-flow: dense; align-items: stretch; }
+.grid > .card { order: var(--ord); }
+.grid > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.card { position: relative; padding: 10px 10px 8px; border-radius: 13px; scroll-margin-top: 10px; }
+.card-top { margin-bottom: 5px; gap: 6px; }
+.badge { padding: 2px 7px; font-size: 10.5px; line-height: 1.35; }
+.meta { font-size: 11px; line-height: 1.35; }
+.card .meta, .card .author, .card .more { display: none; }
+.card h3 { margin: 0; font-size: 13.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.card .tagline { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 4px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+.tg:checked ~ .tagline { display: none; }
+.toggle { display: block; margin-top: auto; padding-top: 5px; color: var(--green); font-size: 11px; font-weight: 700; cursor: pointer; }
+.toggle::before { content: ""; position: absolute; inset: 0; }
+.toggle .t-close { display: none; }
+.tg:checked ~ .more { display: flex; }
+.tg:checked ~ .card-top .meta, .tg:checked ~ .author { display: block; }
+.tg:checked ~ h3 { margin: 0 0 4px; font-size: 16px; line-height: 1.4; }
+.tg:checked ~ .author { margin: 0 0 8px; font-size: 12px; }
+.tg:checked ~ .toggle { margin-top: 0; padding: 6px 0 8px; font-size: 12px; }
+.tg:checked ~ .toggle::before { display: none; }
+.tg:checked ~ .toggle .t-open { display: none; }
+.tg:checked ~ .toggle .t-close { display: inline; }
+.tg:checked ~ .more .summary-text { margin: 0 0 10px; font-size: 13.5px; line-height: 1.55; }
+.tg:checked ~ .more .discussion { margin-top: 10px; padding-top: 10px; font-size: 13px; line-height: 1.55; }
+.tg:checked ~ .more .impact { margin-top: 10px; padding: 8px 10px; border-radius: 10px; font-size: 13px; line-height: 1.55; }
+.tg:checked ~ .more .link { margin-top: 10px; font-size: 13px; }
+.tg:checked ~ .more .toggle-bottom { display: block; margin-top: 12px; padding: 10px 0 4px; border-top: 1px dashed var(--line); color: var(--green); font-size: 12.5px; font-weight: 700; text-align: center; cursor: pointer; }
+.grid > .card:has(.tg:checked) { grid-column: 1 / -1; padding: 13px 12px; order: var(--ord-open); }
+}
+}
+
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">DAILY AI BRIEF · 正式版</div>
+      <h1>AI 早报</h1>
+      <p class="date">2026 年 12 月 6 日 · 周日 · <a class="archive-link" href="./">往期日报 →</a></p>
+      <p class="lead">给不懂技术、但想跟上 AI 的人：今天大家主要在聊什么，以及这些变化为什么值得关心。</p>
+      <div class="hero-tags"><span>黄仁勋听证</span><span>国产算力</span><span>加密联合声明</span><span>平台 AI 规矩</span><span>Google 500 万</span></div>
+    </header>
+
+    <section class="summary">
+      <h2>今天先看这 3 件事</h2>
+      <ol>
+        <li><strong>黄仁勋闭门作证惹怒两党，其明年底离任赔率升至五成。</strong> 美国众议院公开闭门作证完整实录，黄仁勋共说 138 次“我不记得”和 122 次“我不知道”，委员会批其“故意装糊涂”并督促年底前通过出口管制法案；预测市场 Polymarket 押注他 2027 年底前卸任 CEO 的概率升至 50%。</li>
+        <li><strong>国产算力正动摇 CUDA 护城河，华为机柜回本快过英伟达。</strong> 伯恩斯坦研报指出 DeepSeek 与华为软硬协同将算力效率提升 1.85 倍，按当前国内硬件溢价估算，华为方案回本周期 11.4 个月优于 GB200 的 18.1 个月；中国电信万卡昇腾集群也已跑通千亿模型训练。</li>
+        <li><strong>两大模型巨头合发密码警告，安全迁移提前至明年上半年。</strong> OpenAI 与 Anthropic 发布联合声明，称各自未发布模型在互联网加密底层数学中发现长期存在的弱点，已上报美国政府并将自身迁移计划提前至 2027 年上半年，同时收紧模型访问与安全护栏。</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>平台热帖</h2><span>12 条 · 英文媒体 3 · 微博 1 · AI Hot 3 · X 2 · 知乎 2 · 即刻 1</span></div>
+      <div class="grid">
+        <article class="card" id="ap0" style="--ord:0;--ord-open:-3">
+          <input type="checkbox" class="tg" id="cp0" hidden>
+          <div class="card-top"><span class="badge media">英文媒体</span><span class="meta">TechCrunch · 微博与量子位热议</span></div>
+          <h3>黄仁勋国会闭门作证完整实录公开：138 次“不记得”惹怒两党，预测市场其明年底离任概率升至 50%</h3>
+          <p class="author">TechCrunch（结合量子位、微博猫叔在硅谷） · 2026-12-06 00:45 CST</p>
+          <label class="toggle" for="cp0"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">TechCrunch 报道，美国众议院外交委员会与中国特设委员会公开了英伟达 CEO 黄仁勋本周二闭门作证的完整实录（仅作少量涂黑）。实录显示，黄仁勋在宣誓作证中共说了 138 次“我不记得”和 122 次“我不知道”，面对自己是否持有安全许可、是否看过对新加坡芯片客户 Megaspeed 的尽调材料等提问均以记不清作答；他承认自己曾与 Megaspeed 高管 Alice Huang 存在婚外情且当时大概率持有政府安全许可，但否认认为对方是情报人员，也称未收到美国政府的防御性简报。委员会主席 Brian Mast 批评其“故意装糊涂”，并称英伟达律师虽表示白宫未下封口令、但确实收到过白宫法律顾问办公室的指导邮件；两位主席呼吁国会在年底前通过芯片出口管制法案。</p>
+            <div class="discussion"><strong>讨论点：</strong>量子位同日分析指出，随着参众两院接连发难且公司延迟提交季报，预测市场 Polymarket 上押注黄仁勋在 2027 年底前再次失去 CEO 职位的概率已飙升至 50%；文章同时提及黄仁勋过去 10 年持股比例仅在 3.5% 至 4% 间浮动，不掌握双层超级投票权。微博博主猫叔在硅谷另指出，众议院实录中黄仁勋否认见过宇树科技的人，但网友很快翻出 2025 年 1 月英伟达中国年会上他与宇树创始人王兴兴的合影。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>算力龙头掌门人的信任危机正转化为更具体的出口立法倒计时。做跨境 AI 业务或采购海外云端 GPU 算力的团队，年底前需密切跟踪美国新管制法案对云端租用与区域配额的潜在影响（本报推测）。</p>
+            <a class="link" href="https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/" target="_blank" rel="noopener noreferrer">阅读报道 →</a>
+            <label class="toggle-bottom" for="cp0">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap1" style="--ord:2;--ord-open:-1">
+          <input type="checkbox" class="tg" id="cp1" hidden>
+          <div class="card-top"><span class="badge weibo">微博</span><span class="meta">33 转发 · 4 评论 · 61 赞（知乎第 18 · 113 万热度）</span></div>
+          <h3>伯恩斯坦研报：DeepSeek 与华为打破 CUDA 在华推理护城河，国产算力机柜回本快过英伟达</h3>
+          <p class="author">猫叔在硅谷（转述伯恩斯坦研报，结合梁赛、IT之家） · 2026-12-06 13:37 CST</p>
+          <label class="toggle" for="cp1"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">微博博主猫叔在硅谷转述华尔街机构伯恩斯坦（Bernstein）中国半导体团队最新研报《中国 AI：DeepSeek + 华为——CUDA 还有护城河吗？》指出，DeepSeek 于 12 月 1 日宣布在华为芯片上实现优化推理，表明在中国推理环节的 CUDA（英伟达芯片配套的软件生态）护城河已不复存在。华为昇腾 950DT 单卡理论 FP8 算力为 1 PFLOPS，仅为英伟达 GB200（5 PFLOPS）的 20%，但经 DeepSeek 推理框架 DeepInfer 与华为硬件协同优化后，950DT 每卡每小时推理收入达 118 元，相当于 GB200（318 元）的 37%，算力效率提升 1.85 倍。按目前国内渠道溢价（HBM3E 内存 5 倍溢价、GB200 机柜 3 倍溢价至约 1,200 万美元）测算，即使利用率仅 60%，华为方案毛利率可达 79%、回本周期 11.4 个月，优于 GB200 的 72% 毛利率和 18.1 个月；研报称即便剔除溢价，双方投资回报率也已持平，且训练端正通过华为网络架构 UB-Mesh 追赶。（注：研报数据依据博主转述整理，本报未核对原报告。）</p>
+            <div class="discussion"><strong>讨论点：</strong>国产卡在训练端也在加速表态：微博博主梁赛援引华为计算消息称，中国电信已用昇腾 A3 万卡超节点集群跑通千亿参数模型 Xing4.1-preview 全链路训练，端到端吞吐效率提升 15% 至 30%；IT之家 12 月 6 日报道，字节跳动大模型后训练负责人朱文佳 12 月 3 日也公开表示，开源的 Seed-OSS 已在国产卡上完成预训练，未来国产卡或为大规模训练提供关键支撑（此前路透社称腾讯、阿里、字节正将 2027 年部分英伟达预算转向国产芯片）。知乎“英伟达 CUDA 护城河还牢固吗”也登上热榜第 18（113 万热度）。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>国产算力不再只是“能凑合用”，而是在国内商业账上跑出了更短的回本周期。这意味着国内大模型 API 的推理价格战明年仍有降价空间，做 AI 应用预算规划时可以把国产云端推理方案作为主力选项。</p>
+            <a class="link" href="https://m.weibo.cn/status/5373121578143675" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp1">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap2" style="--ord:4;--ord-open:1">
+          <input type="checkbox" class="tg" id="cp2" hidden>
+          <div class="card-top"><span class="badge aihot">AI Hot</span><span class="meta">AI Hot 评分 85 · 热点事件 7 来源 · X 超 1,260 万浏览</span></div>
+          <h3>OpenAI 与 Anthropic 罕见发布密码学联合声明：未发布模型发现弱点，系统迁移提前至 2027 上半年</h3>
+          <p class="author">Anthropic &amp; OpenAI 官方声明（AI Hot 收录） · 2026-12-06 01:21 CST</p>
+          <label class="toggle" for="cp2"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">美东时间 12 月 5 日（北京时间 12 月 6 日凌晨），OpenAI 与 Anthropic 在官网与 X 同步发布联合声明，披露两家研究人员近几个月在测试未发布模型时，各自独立发现了保护日常互联网的部分加密算法存在弱点。声明强调，这些弱点源于底层数学原理且一直存在，不影响美国国家标准与技术研究院（NIST）的后量子密码标准，也不会对公众构成即时威胁。两家公司已第一时间上报美国政府（美国政府在 12 月 2 日公告中提及了这些发现），并决定将自身系统的后量子密码迁移计划从数年后大幅提前至 2027 年上半年（关键系统更早完成），同时限制对相关发现的访问、不公开具体方法和时间线，并在商业及内部模型中加严防攻击护栏。</p>
+            <div class="discussion"><strong>讨论点：</strong>TechCrunch 指出，此前 Cloudflare CEO Matthew Prince 在 X 的发言曾加剧市场对 RSA 与椭圆曲线加密安全的猜测，并引发比特币等加密货币抛售；AI 学者 François Chollet（AI Hot 84 分）也转发声明称 256 位及以下椭圆曲线加密（ECC）应视为不安全。微博安全专家 tombkeeper 则分析，目前比特币网络约 170 万枚早期币留在公开公钥的老地址（含约 110 万枚被认为属于中本聪的币），一旦动用或被破解都会冲击市场信心；不过微博博主 AIGC·非著名程序员认为，巨头不断“制造前沿焦虑再发布新方案”，反倒让普通人觉得离日常太远、加重行业泡沫感。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>即使普通运营不碰密码学，也要注意两个现实信号：第一，明年上半年云厂商和网站 HTTPS 证书会集中升级，提前提醒技术团队跟进避免活动页报错；第二，头部实验室正以国家安全级标准收紧内部最前沿模型能力。</p>
+            <a class="link" href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener noreferrer">阅读声明 →</a>
+            <label class="toggle-bottom" for="cp2">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap3" style="--ord:6;--ord-open:3">
+          <input type="checkbox" class="tg" id="cp3" hidden>
+          <div class="card-top"><span class="badge media">英文媒体</span><span class="meta">AI Hot 评分 67 · 热点事件 4 来源</span></div>
+          <h3>YouTube 将“完全 AI 生成”音乐踢出会员订阅分成，并上线歌手声音仿冒检测下架工具</h3>
+          <p class="author">TechCrunch（结合 The Decoder 交叉印证） · 2026-12-06 02:51 CST</p>
+          <label class="toggle" for="cp3"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">TechCrunch 报道，YouTube 当地时间周五宣布新规：在向音乐人分配会员订阅收入时，将排除“完全由 AI 生成”的曲目，官方称“粉丝为音乐会员付费时，这笔钱应该流向真正创作音乐的人”。不过 YouTube 并未下架这类 AI 歌曲，公告也未提及切断其广告分成（仅重申开通广告分成的频道须保持“原创且真实”）。同时，YouTube 推出一款检测工具，允许歌手扫描平台上疑似用 AI 模拟自己嗓音的作品并申请下架，并在推荐算法中继续优先展示人类创作的高质量音乐。</p>
+            <div class="discussion"><strong>讨论点：</strong>据 The Decoder 补充，环球音乐集团对这一举措表示欢迎，YouTube 与 YouTube Music 还将下调低质量 AI 曲目的推荐权重，并对大量使用 AI 制作的歌曲打标；但报道也指出，平台对“完全 AI”与“人类借助 AI 辅助创作”之间的界线目前仍比较模糊。此举也与流媒体平台 Tidal 上月封禁纯 AI 曲目的方向一致。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>内容平台对 AIGC（AI 生成内容）的商业化切分已经落地到分钱层面：“辅助创作”和“纯 AI 洗稿/批量生成”的待遇会迅速拉开。做音频、视频矩阵或数字人账号时，保留真人实拍、人声配音或人工核心创意，才能保住长期变现资格。</p>
+            <a class="link" href="https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/" target="_blank" rel="noopener noreferrer">阅读报道 →</a>
+            <label class="toggle-bottom" for="cp3">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap4" style="--ord:8;--ord-open:5">
+          <input type="checkbox" class="tg" id="cp4" hidden>
+          <div class="card-top"><span class="badge media">英文媒体</span><span class="meta">AI Hot 评分 68 · 转述 The Information</span></div>
+          <h3>OpenAI 与 Anthropic 严防蒸馏后，中国开发者转向 Google Gemini 4，谷歌封禁可疑企业账号</h3>
+          <p class="author">The Decoder（转述 The Information） · 2026-12-06 00:07 CST</p>
+          <label class="toggle" for="cp4"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">据 The Decoder 转述付费媒体 The Information 报道，在 OpenAI 与 Anthropic 大幅收紧防护后，中国 AI 开发者正越来越多地尝试通过蒸馏（用强模型的输出数据来训练自己的模型）复刻谷歌新款 Gemini 4 Carbon 与 Gemini 4 Neon 的能力。Google DeepMind 已发现异常访问模式，正封禁包括企业账号在内的可疑账号并准备加码防御；受访的中国 AI 公司员工则坦言，目前针对 Gemini 的蒸馏收效甚微。此前 Anthropic 称已将 Claude 内部推理步骤的提取量削减 90% 至 99% 并封禁数万个账号；OpenAI 在 GPT-6.2 Astra 中也把内部测试提取受保护推理过程的成功率从 GPT-6 Astra 的 54% 压降至 0.2%，每周封禁数千至数万个关联账号。</p>
+            <div class="discussion"><strong>讨论点：</strong>报道还提到，早在今年 9 月谷歌威胁情报团队就披露过单次发起超 1 亿条提示词、借助代理与虚假账号提取 Gemini 能力的协同行动；叠加美国收紧芯片出口与数据中心远程访问限制，DeepSeek 研究人员此前内部估算，若无法进行蒸馏，与美国领先模型的差距可能从 3 至 6 个月拉大到 9 个月。（注：以上详情均据 The Decoder 对 The Information 的公开转述。）</div>
+            <p class="impact"><strong>对运营/内容人：</strong>海外大模型厂商对“异常高频调用、批量套取推理过程”的风控已升级到封企业号级别。做业务自动化批量跑批、做模型评测或出海产品接入海外 API 时，务必规范调用频率与合规账号来源，避免被误判封号拖垮线上业务。</p>
+            <a class="link" href="https://the-decoder.com/chinese-ai-developers-target-googles-gemini-4-for-distillation-after-anthropic-and-openai-lock-down-their-models/" target="_blank" rel="noopener noreferrer">阅读报道 →</a>
+            <label class="toggle-bottom" for="cp4">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap5" style="--ord:10;--ord-open:7">
+          <input type="checkbox" class="tg" id="cp5" hidden>
+          <div class="card-top"><span class="badge x">X</span><span class="meta">AI Hot 评分 58 · 谷歌 CEO 亲自确认</span></div>
+          <h3>谷歌 Antigravity 周活突破 500 万并重置全员额度，Gemini 4 Neon 两周 API 消耗破 100 万亿 token</h3>
+          <p class="author">Sundar Pichai（@sundarpichai，结合 IT之家、emollick） · 2026-12-06 06:23 CST</p>
+          <label class="toggle" for="cp5"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">Google CEO Sundar Pichai 转发 DeepMind 工程师瓦伦·莫汉的公告确认，谷歌智能体与开发平台 Antigravity 周活跃用户已突破 500 万，官方为庆祝这一里程碑将为所有用户重置 Gemini 使用配额（Pichai 笑称自己也享受这次重置）。前一天（12 月 5 日 08:28 CST）Pichai 还披露，Gemini 4 Neon 发布两周以来在 API 上的累计 token（AI 计费与处理的文字单位）消耗量已突破 100 万亿（100T），比谷歌此前任何模型都快 50%；Antigravity 日活跃用户增长超 60%，Google AI Ultra 付费订阅数翻倍以上。IT之家补充称，Antigravity 现已支持中国香港与中国澳门用户直连，免费和 Plus 套餐可使用 Gemini 4 Hydrogen，Pro 及以上套餐可调用 Carbon 和 Neon。</p>
+            <div class="discussion"><strong>讨论点：</strong>中文圈博主宝玉（@dotey）与歸藏（@op7418）今早均发帖感叹“谷歌重置额度”。不过沃顿商学院教授 Ethan Mollick（@emollick）在 X 吐槽称，谷歌把各种不同模型和套壳框架混塞进自家产品且大多不标明版本，让普通用户分不清自己用到的到底是旧版、Flash 还是最新的 Neon 与 Carbon，白白埋没了前沿能力。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>百万亿级 token 消耗和付费订阅翻倍说明“能干活的云端智能体”正在跑出真实高频需求；普通团队测试新模型时，先确认产品页面里实际调用的是不是最新档位模型，避免拿低配版效果误判整体能力。</p>
+            <a class="link" href="https://x.com/sundarpichai/status/2129340863381942277" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp5">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap6" style="--ord:12;--ord-open:9">
+          <input type="checkbox" class="tg" id="cp6" hidden>
+          <div class="card-top"><span class="badge aihot">AI Hot</span><span class="meta">AI Hot 评分 72 · 官方监督检查通报</span></div>
+          <h3>公安部网安局通报 2026 年大模型检查：超六成企业训练数据存问题，200 余款服务未落实等保</h3>
+          <p class="author">IT之家（经 AI Hot 收录） · 2026-12-06 15:39 CST</p>
+          <label class="toggle" for="cp6"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">据 IT之家 12 月 6 日报道，公安部网安局发文通报 2026 年针对已备案登记人工智能大模型及服务的监督检查情况，指出多数运营主体的防护仍停留在“让模型少说错话”的表层，缺乏对数据流转和使用的可验证管控。检查发现超六成企业在训练数据来源、标注和使用环节存在问题，甚至有头部模型厂商对外包数据标注员的资质和培训完全不掌握、不管理；同时发现 200 余款 AI 服务未落实网络安全等级保护制度（简称等保，即信息系统分等级的安全合规测评制度），部分企业存在隐私协议与实际不符、未单独取得用户授权等问题。通报明确强调，“底层大模型已备案”不是应用层的免责牌，直接调用 API 封装后向公众提供服务的企业仍须独立履行登记与安全评估义务。</p>
+            <div class="discussion"><strong>讨论点：</strong>通报特别点出两类高发执法风险：一是用 AI 低成本生成虚假灾情视频并在算法推荐下快速传播的谣言；二是利用 AI 批量伪造声音、照片、证件实施电信诈骗，此外还包括提示词注入泄露系统提示词、API 密钥或未做权限分级导致的越权访问。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做国内 AI 应用、客服机器人或内容生成产品的运营与项目负责人，千万别以为“接了大厂已备案模型的接口就万事大吉”——应用层独立备案、用户授权弹窗与数据留痕现在都是实打实的检查红线。</p>
+            <a class="link" href="https://www.ithome.com/1/037/692.htm" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+            <label class="toggle-bottom" for="cp6">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap7" style="--ord:14;--ord-open:11">
+          <input type="checkbox" class="tg" id="cp7" hidden>
+          <div class="card-top"><span class="badge aihot">AI Hot</span><span class="meta">AI Hot 评分 73 · 科学界伦理热议</span></div>
+          <h3>Anthropic 数学家借 Claude 攻克黎曼猜想，克雷研究所暂难定 100 万美元奖金归属</h3>
+          <p class="author">IT之家（经 AI Hot 收录，结合量子位、emollick） · 2026-12-06 09:39 CST</p>
+          <label class="toggle" for="cp7"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">据 IT之家 12 月 6 日报道，Anthropic 数学家莱文特·阿尔珀厄（Levent Alpöge）上个月高度依赖 Claude 给出了数学界著名未解难题“黎曼猜想”的证明，但为千禧年七大难题设立 100 万美元（约合人民币 668.6 万元）奖金的克雷数学研究所，至今尚未决定荣誉与奖金该归谁。所长马丁·布里德森表示，虽然推导在数学上站得住脚，但在数学家从中提炼出足够的“人类可理解的知识”之前不会发放奖金；阿尔珀厄本人也暂未表态是否申领，此前 OpenAI 今年 9 月宣布攻克纳维-斯托克斯方程时已表示不领奖金。阿尔珀厄在个人网站称，在自己把方向引向正确框架后，Claude 在收尾阶段“思路流畅、灵动出彩”。</p>
+            <div class="discussion"><strong>讨论点：</strong>同日量子位报道，OpenAI 在 GitHub 一口气放出 6 篇数学论文宣称从两条路线证伪了“四维光滑庞加莱猜想”，其数学仓库已累计 736 篇论文，不过 OpenAI 也在仓库注明部分未经形式化验证的结果可能存在问题。沃顿商学院教授 @emollick 则引述一份研究估算，过去 6 个月数学领域的 AI 辅助发现相当于过去 25 年的成果，约合 10 亿至 30 亿美元的数学家工作时间。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>当 AI 产出的成果连顶级人类专家都需要花时间去“翻译成人类能看懂的知识”，内容与知识行业同样会面临署名和信任难题：谁负责梳理逻辑、谁为结论背书，将比“谁先生成答案”更值钱。</p>
+            <a class="link" href="https://www.ithome.com/1/037/599.htm" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+            <label class="toggle-bottom" for="cp7">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap8" style="--ord:16;--ord-open:13">
+          <input type="checkbox" class="tg" id="cp8" hidden>
+          <div class="card-top"><span class="badge zhihu">知乎</span><span class="meta">知乎热榜第 3 · 322 万热度</span></div>
+          <h3>抖音官方 CLI 上线 12 小时被砍剩 9 个命令，服务端同步下线搜索 API（最新进展）</h3>
+          <p class="author">知乎热榜问题 · 采集时在榜</p>
+          <label class="toggle" for="cp8"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">前两天刷屏的“抖音开放官方 CLI（命令行工具，供自动化程序调用接口）”风波今天冲上知乎热榜第 3 位（322 万热度），并传出更彻底的收紧细节：该工具在上线仅约 12 小时后就被大幅削减功能，官方最新版 1.0.12 中，可用命令从最初宣传的 47 个骤减到仅剩 9 个，发布内容、查看观看与互动历史、评论互动、AI 分身和自建 Agent 相关操作全部被移除或限制。更关键的是，抖音不仅在客户端删了命令，还在服务端直接把搜索 API 下线了，几乎没有留缓冲期。</p>
+            <div class="discussion"><strong>讨论点：</strong>问题摘要指出，经过这一轮客户端砍命令与服务端断接口，该工具实际已不再具备发布当天宣传的自动化运营价值。这也印证了国内内容大厂对开放账号写权限和全网搜索接口的极度谨慎：一旦担心引发批量水军、AI 灌水或数据爬取，平台会毫不犹豫连夜收回权限。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做新媒体矩阵和自动化工作流的运营同学，再次得到一条实操教训：绝不要把核心日更、评论互动或竞品监控流程押注在平台刚试水的自动化接口上，核心链路还得保留人工与合规后台备选。</p>
+            <a class="link" href="https://www.zhihu.com/question/2112618749786329300" target="_blank" rel="noopener noreferrer">查看问题 →</a>
+            <label class="toggle-bottom" for="cp8">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap9" style="--ord:18;--ord-open:15">
+          <input type="checkbox" class="tg" id="cp9" hidden>
+          <div class="card-top"><span class="badge zhihu">知乎</span><span class="meta">知乎热榜第 15 · 117 万热度</span></div>
+          <h3>Anthropic 公开历代预训练损失曲线并呼吁降低监管算力门槛，知乎热议“先发优势变壁垒”</h3>
+          <p class="author">知乎热榜问题（结合量子位报道） · 采集时在榜</p>
+          <label class="toggle" for="cp9"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">知乎热榜第 15 位关注 Anthropic 联合创始人兼首席架构师 Sam McCandlish 的最新披露：2026 年发布的大多数 Claude 模型（含突破行业上限的模型），包含预训练与强化学习在内的训练算力均低于 10^26 FLOPs（衡量模型训练算力消耗的浮点运算次数）。Anthropic 以此主张，单靠旧的算力上限已关不住高能力模型，建议将大型 AI 开发商的监管算力门槛大幅降低十倍。同日，另一位联合创始人 Jared Kaplan 晒出 2022 年至最新内部模型的预训练损失（衡量模型预测下一个词误差的指标）曲线，显示 GPT-4o 与 o1 的预训练误差几乎一样（约 0.904），综合能力得分却从 127 跳到 142.5。</p>
+            <div class="discussion"><strong>讨论点：</strong>量子位指出，这是 Anthropic 在回应 OpenAI 首席科学家 Jakub Pachocki 半个月前提出的“以对数困惑度 0.68–0.70 设安全红线”设想；Kaplan 担心盯死训练误差反而会被厂商通过调数据配比绕过，呼吁改盯后训练实际能力和 AI 自我改进速度。而知乎讨论区则直指另一重现实：当头部实验室已攒够合规、算力和技术优势时，主动推动降低监管门槛，究竟是出于安全焦虑，还是顺手把监管变成挡住后来者的护城河？</div>
+            <p class="impact"><strong>对运营/内容人：</strong>安全监管正在变成巨头竞争的新战场，未来中小团队更难靠单点押注低成本小模型绕过合规审查。做 AI 产品选型和合作评估时，不仅要看模型便宜与否，也要看底层厂商的抗监管与合规能力。</p>
+            <a class="link" href="https://www.zhihu.com/question/2112581007178195700" target="_blank" rel="noopener noreferrer">查看问题 →</a>
+            <label class="toggle-bottom" for="cp9">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap10" style="--ord:20;--ord-open:17">
+          <input type="checkbox" class="tg" id="cp10" hidden>
+          <div class="card-top"><span class="badge x">X</span><span class="meta">42 回复 · 8 转帖 · 112 喜欢 · 103 书签</span></div>
+          <h3>歸藏实操个人网站做 GEO：内容只留在封闭平台，未来容易被 AI 幻觉曲解</h3>
+          <p class="author">歸藏（@op7418） · 2026-12-06 15:10 CST</p>
+          <label class="toggle" for="cp10"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">AI 创作者歸藏（@op7418）重新搭建了个人网站 guizang.ai，使用 Fable 5.2、Google Neon 与 Opus 5.5 等模型配合即梦 CLI 和 Tripo CLI 制作页面与素材，并接入了自己的个人 Agent 记忆项目。他在紧随其后的补充帖中指出，在当前 AI 时代重新做独立个人网站的价值被严重低估：一个公开的个人主页非常适合帮各类 Agent 了解你是谁，也是做 GEO（生成式引擎优化，即让大模型和 AI 搜索准确抓取并引用你的信息）的极佳阵地。</p>
+            <div class="discussion"><strong>讨论点：</strong>他提醒，如果创作者或团队的内容只沉淀在封闭的社交平台里，未来当别人通过 AI 模型或智能体查询你时，信息很容易被平台封锁、被模型幻觉编造，或者被别人的 GEO 内容覆盖曲解。这条分享的书签收藏数（103）几乎追平点赞数（112），说明大量从业者正在把它当作可复制的个人品牌动作。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>对运营和品牌传播来说，SEO（搜索引擎优化）正在升级为 GEO：无论是公司官网、产品帮助中心还是个人作品集，都值得在公开网页上放一份结构清晰、事实准确的“官方简介”，方便各类 AI 助手直接读懂并如实推荐你。</p>
+            <a class="link" href="https://x.com/op7418/status/2129473465493471252" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp10">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap11" style="--ord:22;--ord-open:19">
+          <input type="checkbox" class="tg" id="cp11" hidden>
+          <div class="card-top"><span class="badge jike">即刻</span><span class="meta">12 赞 · 10 评论 · 6 转发</span></div>
+          <h3>纯 AI 节目该不该上编辑推荐？即刻热议内容审核边界与“AI 焦虑泡沫感”</h3>
+          <p class="author">明浩（结合即刻莫唯书Mark、微博 AIGC·非著名程序员） · 2026-12-06 12:32 CST</p>
+          <label class="toggle" for="cp11"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">即刻创作者明浩今天发帖抛出一个让内容编辑很纠结的问题：一期从文案到语音完全由 AI 制作的播客或视频节目，到底该不该上平台的“编辑推荐”？如果不那么“纯”呢——比如视频画面用 AI、文案让 AI 写，但由真人出声录音（如今很多节目已经是这样）行不行？他追问，今天资深内容人还大概能分辨出所谓“AI 味”，可一旦到了没那么容易分辨的那天，受众究竟在不在意、在意的又是哪一部分？</p>
+            <div class="discussion"><strong>讨论点：</strong>这个话题正好与今天 YouTube 切断纯 AI 歌曲订阅分成形成呼应；微博博主 Sunbelife 也感叹，一年前大家还说“看到 AI 视频果断划走”，如今已经很难一眼看穿。与此同时，中文社区也在反思行业情绪：即刻博主莫唯书Mark 认为大模型已成军备竞赛，即便知道开支巨大收益寥寥也很少有人敢不跟；微博博主 AIGC·非著名程序员则直言，巨头总在宣传离普通人很远的前沿突破，“焦虑给得很足，但踏实感没跟上”，正是泡沫感的来源。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做内容社区运营或编辑选品时，与其机械一刀切“含 AI 量”，不如先明确推荐标准到底奖励什么——是真实经历、独特观点还是情绪共鸣；当工具门槛拉平后，真人视角的不可替代性反而成了最清楚的筛选尺子。</p>
+            <a class="link" href="https://m.okjike.com/originalPosts/6b14e5586a425a190c6f64fb" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp11">收起 ▴</label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>GitHub 新鲜项目</h2><span>3 个 · 今日 Trending</span></div>
+      <div class="grid cols-3">
+        <article class="card" id="ar0" style="--ord:0;--ord-open:-3">
+          <input type="checkbox" class="tg" id="cr0" hidden>
+          <div class="card-top"><span class="badge github">GitHub</span><span class="meta">81,387 stars · 今日 +181</span></div>
+          <h3>unslothai/unsloth</h3>
+          <p class="author">Python</p>
+          <p class="tagline">带本地图形界面（Local UI）的模型运行与微调工具，同时支持 Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4 等文字模型以及 FLUX 等图像生成模型。</p>
+          <label class="toggle" for="cr0"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">带本地图形界面（Local UI）的模型运行与微调工具，同时支持 Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4 等文字模型以及 FLUX 等图像生成模型。</p>
+            <div class="discussion"><strong>为什么值得看：</strong>把原本需要敲复杂命令的开源模型部署和微调做成了可视化本地界面，非专业程序员也能直观了解新开源模型怎么跑、怎么喂数据调整。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>运营或内容团队想用自家品牌文案、客服话术微调一个专属小模型时，可以让技术同事借它快速出原型、低成本验证效果。</p>
+            <a class="link" href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener noreferrer">打开项目 →</a>
+            <label class="toggle-bottom" for="cr0">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ar1" style="--ord:2;--ord-open:-1">
+          <input type="checkbox" class="tg" id="cr1" hidden>
+          <div class="card-top"><span class="badge github">GitHub</span><span class="meta">24,579 stars · 今日 +81</span></div>
+          <h3>jundot/omlx</h3>
+          <p class="author">Python</p>
+          <p class="tagline">专为苹果芯片（Apple Silicon）Mac 打造的大模型本地推理服务，支持连续批处理和固态硬盘（SSD）缓存，直接从 macOS 顶部菜单栏管理。</p>
+          <label class="toggle" for="cr1"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">专为苹果芯片（Apple Silicon）Mac 打造的大模型本地推理服务，支持连续批处理和固态硬盘（SSD）缓存，直接从 macOS 顶部菜单栏管理。</p>
+            <div class="discussion"><strong>为什么值得看：</strong>把本地运行大模型做成了 Mac 菜单栏里的小工具，并用电脑硬盘分担部分内存压力，不用折腾黑框命令行。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>用 Mac 办公的运营和策划同学，处理未脱敏的用户反馈、合同或内部复盘稿件时，多了一个轻便的离线运行选择（注意先看自己电脑内存是否够用）。</p>
+            <a class="link" href="https://github.com/jundot/omlx" target="_blank" rel="noopener noreferrer">打开项目 →</a>
+            <label class="toggle-bottom" for="cr1">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ar2" style="--ord:4;--ord-open:1">
+          <input type="checkbox" class="tg" id="cr2" hidden>
+          <div class="card-top"><span class="badge github">GitHub</span><span class="meta">61,138 stars · 今日 +345</span></div>
+          <h3>ChromeDevTools/chrome-devtools-mcp</h3>
+          <p class="author">TypeScript</p>
+          <p class="tagline">Chrome 浏览器官方开发者工具的 MCP（模型上下文协议，AI 连接外部软件的通用接口）插件，让 AI 编程助手能直接看网页、点按钮并排查页面报错。</p>
+          <label class="toggle" for="cr2"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">Chrome 浏览器官方开发者工具的 MCP（模型上下文协议，AI 连接外部软件的通用接口）插件，让 AI 编程助手能直接看网页、点按钮并排查页面报错。</p>
+            <div class="discussion"><strong>为什么值得看：</strong>以前 AI 写完网页不知道页面实际长什么样，接入后它能自己打开 Chrome 检查排版和报错，今天日增 345 星。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>平时用 AI 做活动专题页、H5 或运营数据看板时，配上这个工具可以让 AI 自己验看手机端有没有错位、按钮能不能点，省下反复截图发给它改 bug 的功夫。</p>
+            <a class="link" href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener noreferrer">打开项目 →</a>
+            <label class="toggle-bottom" for="cr2">收起 ▴</label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="takeaway">
+      <h2>今日观察</h2>
+      <div class="takeaway-grid">
+        <div class="takeaway-item"><span>01</span><p><strong>算力地缘政治与国产替代，开始用商业账本说话。</strong> 一边是黄仁勋国会问询实录公开引发两党立法施压、预测市场离任概率升至 50%，一边是伯恩斯坦研报算出华为芯片配合 DeepSeek 协同优化后回本周期快过英伟达、中国电信与字节也同步推进国产卡训练。算力供应链的切换不再只是表态，而进入算毛利与回本周期的实质阶段。</p></div>
+        <div class="takeaway-item"><span>02</span><p><strong>安全红线从“模型少说错话”延伸到密码底座与数据全链路。</strong> OpenAI 与 Anthropic 罕见联合披露加密算法弱点并收紧模型访问，同时中国开发者转向 Google Gemini 4 引发企业号封禁，国内公安部网安局也通报超六成企业训练数据存在合规隐患。不论海内外，AI 合规与防滥用都在快速变成硬门槛。</p></div>
+        <div class="takeaway-item"><span>03</span><p><strong>平台分钱规则与内容真伪的博弈同步落地。</strong> YouTube 切断纯 AI 歌曲会员分成、抖音官方 CLI 12 小时被砍剩 9 个命令并下线搜索 API，同时社区热烈讨论纯 AI 节目能不能上推荐、个人网站怎么做 GEO 防幻觉。对内容和运营从业者而言，守住真人视角与独立公开阵地正变得越来越关键。</p></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>数据采集时间：2026-12-06 17:56 CST · 时间窗口：2026-12-05 17:56 至 2026-12-06 17:56（北京时间） · <a class="archive-link" href="./">查看往期日报 →</a></p>
+      <p>说明：X、微博、知乎、即刻内容均来自公开帖子；AI Hot（aihot.news 官方接口）、aihot.today、GitHub Trending 为公开页面或接口。本期 X 账号 @deepseek_ai、@xAI、@rowancheung、@_akhaliq、@Khazix0918、@zarazhangrui，微博博主潘乱以及即刻博主阑夕，过去 24 小时无新帖（置顶帖不计）。各采集来源均正常抓取，无失败项。伯恩斯坦研报数据依据微博博主猫叔在硅谷转述整理，Polymarket 押注数据依据量子位报道整理，The Information 关于中国开发者蒸馏 Gemini 4 的报道依据 The Decoder 公开转述整理；《华尔街日报》（WSJ）与 36Kr 网页未抓取到正文、未引用具体正文内容，美国 FBI IC3 公告页面返回 403 拒绝自动访问、本期未采用。小红书需要登录，未纳入。互动数为采集时页面显示值。本报只报道市场事实与出处，不构成任何投资建议。</p>
+    </footer>
+  </main>
+  <script>
+  // 点卡片底部的“收起”：收起后把页面滚回这张卡片，免得跳到不相干的位置（没有这段脚本也能收起，只是不会自动滚回）
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".toggle-bottom");
+    if (b) setTimeout(function () { b.closest("article").scrollIntoView({ block: "start" }); }, 0);
+  });
+  </script>
+</body>
+</html>
