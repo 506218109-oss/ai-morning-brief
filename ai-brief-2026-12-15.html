@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 早报 · 2026-12-15</title>
+  <style>
+:root {
+--ink: #171717; --muted: #6b7280; --paper: #f5f2ea; --card: #fff;
+--line: #e7e2d8; --jike: #f5c542; --zhihu: #1772f6; --x: #111;
+--weibo: #ff8200; --green: #0f766e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; line-height: 1.7; }
+a { color: inherit; }
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 18px 56px; }
+.hero { position: relative; overflow: hidden; background: #111827; color: #fff; border-radius: 28px; padding: 42px; box-shadow: 0 20px 50px rgba(17,24,39,.16); }
+.hero::after { content: ""; position: absolute; width: 360px; height: 360px; right: -90px; top: -150px; background: radial-gradient(circle, rgba(245,197,66,.58), rgba(245,197,66,0) 68%); }
+.eyebrow { position: relative; z-index: 1; color: #f5c542; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; }
+.hero h1 { position: relative; z-index: 1; margin: 12px 0 4px; font-size: clamp(38px, 7vw, 72px); line-height: 1.05; letter-spacing: -.04em; }
+.date { position: relative; z-index: 1; margin: 0 0 18px; color: #d1d5db; font-size: 15px; }
+.date .archive-link { color: #f5c542; text-decoration: none; font-weight: 600; }
+.date .archive-link:hover, footer .archive-link:hover { text-decoration: underline; }
+footer .archive-link { color: var(--green); text-decoration: none; font-weight: 600; }
+.lead { position: relative; z-index: 1; max-width: 760px; margin: 0; color: #f3f4f6; font-size: 17px; }
+.hero-tags { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.hero-tags span { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); padding: 5px 11px; border-radius: 999px; font-size: 13px; }
+section { margin-top: 34px; }
+h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.section-head span { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.section-head h2 { white-space: nowrap; flex-shrink: 0; }
+.summary { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px 26px; box-shadow: 0 8px 26px rgba(23,23,23,.05); }
+.summary h2 { margin-bottom: 12px; }
+.summary ol { margin: 0; padding-left: 22px; }
+.summary li { margin: 8px 0; }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: start; }
+.grid.cols-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.grid.six { grid-template-columns: repeat(6,minmax(0,1fr)); }
+.grid.six > .card { grid-column: span 3; }
+.grid.six > .card.third { grid-column: span 2; }
+.card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: 0 8px 24px rgba(23,23,23,.045); }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800; color: #111; background: #e5e7eb; white-space: nowrap; }
+.badge.jike { background: var(--jike); }
+.badge.zhihu { background: var(--zhihu); color: #fff; }
+.badge.x { background: var(--x); color: #fff; }
+.badge.weibo { background: var(--weibo); color: #fff; }
+.badge.github { background: #24292f; color: #fff; }
+.badge.aihot { background: #ef4444; color: #fff; }
+.badge.media { background: #6d28d9; color: #fff; }
+.meta { color: var(--muted); font-size: 12px; text-align: right; }
+.card h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.4; letter-spacing: -.015em; }
+.author { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+.summary-text { margin: 0 0 14px; color: #333; }
+.discussion { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); color: #444; font-size: 14px; }
+.discussion strong { color: var(--green); }
+.toggle, .toggle-bottom, .tagline { display: none; }
+.more { display: flex; flex-direction: column; }
+.impact { margin: 12px 0 0; padding: 10px 12px; background: #f0fdf4; border-radius: 12px; color: #14532d; font-size: 14px; }
+.impact strong { color: #15803d; }
+.link { display: inline-block; margin-top: 14px; color: #0f766e; font-weight: 700; text-decoration: none; font-size: 14px; }
+.link:hover { text-decoration: underline; }
+.takeaway { background: #0f766e; color: #fff; border-radius: 24px; padding: 26px; }
+.takeaway h2 { color: #fff; }
+.takeaway-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 18px; }
+.takeaway-item { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 16px; }
+.takeaway-item span { display: block; color: #a7f3d0; font-size: 12px; font-weight: 800; letter-spacing: .12em; margin-bottom: 8px; }
+.takeaway-item p { margin: 0; color: #ecfdf5; font-size: 14px; }
+footer { margin-top: 28px; color: var(--muted); font-size: 12px; text-align: center; }
+@media (max-width: 760px) {
+.page { padding: 12px 10px 36px; }
+.hero { padding: 20px 16px; border-radius: 20px; }
+.hero h1 { margin: 8px 0 4px; font-size: 32px; }
+.date { margin: 0 0 10px; font-size: 13.5px; }
+.lead { font-size: 14px; line-height: 1.55; }
+.hero-tags { gap: 5px; margin-top: 12px; }
+.hero-tags span { padding: 3px 8px; font-size: 11.5px; line-height: 1.35; }
+section { margin-top: 18px; }
+.summary { padding: 14px 12px; border-radius: 18px; }
+.summary h2 { font-size: 18px; margin-bottom: 6px; }
+.summary ol { padding-left: 16px; }
+.summary li { margin: 5px 0; font-size: 13.5px; line-height: 1.55; }
+.section-head { flex-direction: column; align-items: flex-start; gap: 1px; margin-bottom: 8px; }
+.section-head h2 { font-size: 18px; }
+.section-head span { white-space: normal; font-size: 11.5px; line-height: 1.4; }
+.takeaway-grid { grid-template-columns: 1fr; }
+/* 兜底：不支持 :has() 的旧浏览器，保持单列完整卡片 */
+.grid, .grid.cols-3, .grid.six { grid-template-columns: 1fr; }
+.grid.six > .card, .grid.six > .card.third { grid-column: auto; }
+.card { padding: 13px 12px; }
+}
+@supports selector(:has(*)) {
+@media screen and (max-width: 760px) {
+/* 手机：两列“标题卡”，点一下在原位展开成整行看全文 */
+html { overflow-anchor: none; }
+.grid, .grid.cols-3, .grid.six { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; grid-auto-flow: dense; align-items: stretch; }
+.grid > .card { order: var(--ord); }
+.grid > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.card { position: relative; padding: 10px 10px 8px; border-radius: 13px; scroll-margin-top: 10px; }
+.card-top { margin-bottom: 5px; gap: 6px; }
+.badge { padding: 2px 7px; font-size: 10.5px; line-height: 1.35; }
+.meta { font-size: 11px; line-height: 1.35; }
+.card .meta, .card .author, .card .more { display: none; }
+.card h3 { margin: 0; font-size: 13.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.card .tagline { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 4px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+.tg:checked ~ .tagline { display: none; }
+.toggle { display: block; margin-top: auto; padding-top: 5px; color: var(--green); font-size: 11px; font-weight: 700; cursor: pointer; }
+.toggle::before { content: ""; position: absolute; inset: 0; }
+.toggle .t-close { display: none; }
+.tg:checked ~ .more { display: flex; }
+.tg:checked ~ .card-top .meta, .tg:checked ~ .author { display: block; }
+.tg:checked ~ h3 { margin: 0 0 4px; font-size: 16px; line-height: 1.4; }
+.tg:checked ~ .author { margin: 0 0 8px; font-size: 12px; }
+.tg:checked ~ .toggle { margin-top: 0; padding: 6px 0 8px; font-size: 12px; }
+.tg:checked ~ .toggle::before { display: none; }
+.tg:checked ~ .toggle .t-open { display: none; }
+.tg:checked ~ .toggle .t-close { display: inline; }
+.tg:checked ~ .more .summary-text { margin: 0 0 10px; font-size: 13.5px; line-height: 1.55; }
+.tg:checked ~ .more .discussion { margin-top: 10px; padding-top: 10px; font-size: 13px; line-height: 1.55; }
+.tg:checked ~ .more .impact { margin-top: 10px; padding: 8px 10px; border-radius: 10px; font-size: 13px; line-height: 1.55; }
+.tg:checked ~ .more .link { margin-top: 10px; font-size: 13px; }
+.tg:checked ~ .more .toggle-bottom { display: block; margin-top: 12px; padding: 10px 0 4px; border-top: 1px dashed var(--line); color: var(--green); font-size: 12.5px; font-weight: 700; text-align: center; cursor: pointer; }
+.grid > .card:has(.tg:checked) { grid-column: 1 / -1; padding: 13px 12px; order: var(--ord-open); }
+}
+}
+
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">DAILY AI BRIEF · 正式版</div>
+      <h1>AI 早报</h1>
+      <p class="date">2026 年 12 月 15 日 · 周二 · <a class="archive-link" href="./">往期日报 →</a></p>
+      <p class="lead">给不懂技术、但想跟上 AI 的人：今天大家主要在聊什么，以及这些变化为什么值得关心。</p>
+      <div class="hero-tags"><span>AI 基建账本</span><span>Skydive 控电脑</span><span>国行苹果智能</span><span>DeepSeek 混训</span><span>豆包手机停服</span></div>
+    </header>
+
+    <section class="summary">
+      <h2>今天先看这 3 件事</h2>
+      <ol>
+        <li><strong>甲骨文单季现金流负 244 亿，英伟达延长大客户账期。</strong> Oracle 称到 2030 年基建资金已落实但股价仍在低位，英伟达被曝给亚马逊 12 个月账期；同日 Perplexity 获英伟达力挺估值升至 350 亿美元。</li>
+        <li><strong>OpenAI 推实时控电脑，谷歌和 DeepSeek 同步跟进。</strong> Skydive 用实时视频流操控 Mac 提速最高 26 倍并合并额度；Google 上线新版 Gemini 智能体与后台任务，DeepSeek 开源模型也强化了电脑操控。</li>
+        <li><strong>国行苹果智能接入千问，豆包手机停服仅补偿不退款。</strong> Apple 智能今日在国内上线并可经 Siri 调用千问，但手表听音功能因隐私争议推迟；豆包手机开卖 89 天下线系统级智能体，超 150 款 App 曾拒绝调用。</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>平台热帖</h2><span>12 条 · 英文媒体 3 · AI Hot 3 · 即刻 1 · 微博 3 · 知乎 2</span></div>
+      <div class="grid">
+        <article class="card" id="ap0" style="--ord:0;--ord-open:-3">
+          <input type="checkbox" class="tg" id="cp0" hidden>
+          <div class="card-top"><span class="badge media">英文媒体</span><span class="meta">TechCrunch · 公开报道</span></div>
+          <h3>甲骨文单季自由现金流转负 244 亿美元、股价仍在低位，英伟达被曝给大客户放宽账期</h3>
+          <p class="author">TechCrunch（交叉引用 IT之家转述《金融时报》） · 2026-12-15 08:46 CST</p>
+          <label class="toggle" for="cp0"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">当地时间 12 月 14 日，Oracle（甲骨文）发布 2027 财年二季报：营收同比增长 38% 至 221 亿美元（高于市场预期的 213 亿），云基础设施（IaaS）收入大增 146% 至 100 亿美元，净利润接近 50 亿美元（同比降 19%）；但资本开支冲上 308 亿美元，导致单季自由现金流为负 244 亿美元，股价仍在 52 周低点附近。其剩余履约义务（已签约未确认的云合同金额，RPO）为 6380 亿美元，三个月缩水 260 亿美元且低于分析师预期的 6890 亿。</p>
+            <div class="discussion"><strong>讨论点：</strong>甲骨文强调 2027 至 2030 财年 AI 基建资金已全额落实，主要靠约 1100 亿美元延后现金支出——包括 400 亿客户预付款、450 亿客户提供硬件和 250 亿供应商融资（含一笔 157 亿已承诺授信）。同日《金融时报》（经 IT之家转述）披露，英伟达允许亚马逊数十亿美元芯片采购推迟最长 12 个月付款，并给 Meta 90 天账期，远超以往交货即付条款。AI 基建正在靠供应链账期撑起扩张。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>大模型和算力巨头开始靠“先拿货后付款”和客户预付维持扩建，说明下游现金回笼压力不小。业务团队做明年 AI 预算时，别默认算力价格只会单边下跌，多备几家模型供应商更有保障（本报推测）。</p>
+            <a class="link" href="https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/" target="_blank" rel="noopener noreferrer">阅读报道 →</a>
+            <label class="toggle-bottom" for="cp0">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap1" style="--ord:2;--ord-open:-1">
+          <input type="checkbox" class="tg" id="cp1" hidden>
+          <div class="card-top"><span class="badge aihot">AI Hot</span><span class="meta">AI Hot 评分 65 · 热点事件 4 来源</span></div>
+          <h3>Perplexity 估值升至 350 亿美元获英伟达参投，今年营收暴增 4.5 倍</h3>
+          <p class="author">IT之家（经 AI Hot 收录，交叉引用 TechCrunch） · 2026-12-15 11:40 CST</p>
+          <label class="toggle" for="cp1"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">Perplexity 联合创始人兼 CEO Aravind Srinivas 当地时间 12 月 14 日披露，公司在新一轮融资中估值达到 350 亿美元（较 2025 年 9 月的 200 亿美元大幅上涨），英伟达提供了大力支持，未公布具体融资金额。公司 2026 年营收大增 4.5 倍，其中 48% 来自企业业务，服务 52 家《财富》100 强企业（TechCrunch 原文为 F100，IT之家译作世界五百强）；资金消耗减少 47%，毛利率提升 19 个百分点。</p>
+            <div class="discussion"><strong>讨论点：</strong>更关键的是业务结构变化：2026 年初至今 Perplexity 已处理超 1000 万亿个 tokens（AI 计费和计算的文字单位），其中 74% 来自 Computer 或 Teammates 的智能体任务，且超半数营收按用量计费。TechCrunch 指出，在消费端 AI 浏览器热度降温后，Perplexity 靠切入企业工作智能体重新讲通了增长故事。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>单纯做“AI 搜索问答”很难撑起高估值，把产品做成能直接按量计费的企业干活工具才是目前资本买单的方向。做 AI 产品运营，可以多盯着“企业团队协作任务”而非一次性问答。</p>
+            <a class="link" href="https://www.ithome.com/1/041/957.htm" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+            <label class="toggle-bottom" for="cp1">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap2" style="--ord:4;--ord-open:1">
+          <input type="checkbox" class="tg" id="cp2" hidden>
+          <div class="card-top"><span class="badge jike">即刻</span><span class="meta">34 赞 · 9 评论 · 2 转发 · 知乎 207 万热度</span></div>
+          <h3>OpenAI 发布 Skydive 语音实时控 Mac 提速最高 26 倍，ChatGPT 合并聊天与工作并共用额度</h3>
+          <p class="author">橘AI（AI探索站）（综合 OpenAI 官网及宝玉xp 实测） · 2026-12-15 06:41 CST</p>
+          <label class="toggle" for="cp2"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">北京时间 12 月 15 日凌晨，OpenAI 面向 macOS 端 Pro 和 Business 高级席位用户推出 Skydive。它不再“截一张图传一次”，而是把桌面实时视频流和语音流直接喂给模型（系统卡写明底层为 GPT-6.1 Terra），支持边看边打断或在屏幕上画圈标注；响应速度比现有电脑操作快 17 倍（Pro 500 最快档快 26 倍），OSWorld 2.1 任务耗时从约 11 分钟缩至约 2 分钟。同日，ChatGPT 将 Chat 与 Work 合并为统一界面，除 Instant 文字聊天外，思考、语音、生图与 Codex 全部共用同一份周额度。</p>
+            <div class="discussion"><strong>讨论点：</strong>即刻博主橘AI 感叹这种实时视频流推理“让人只管震惊瘫坐，AI 自己动就行”。但微博博主宝玉xp 拆解官方换算发现额度消耗极快：整周额度全花在 Skydive 上，Pro 100 美元档仅够 5 小时，Pro 500 最快档仅 2.7 小时，且后台待命监听也在计时。知乎热榜第 11（207 万热度）正热议它是否会取代鼠标和键盘。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>能看屏幕并直接跨软件操作的桌面 AI 已进入实用速度，日常做表格、改图表、整理素材的机械操作会大幅减少；但高推理和实时操作很烧额度，团队采购付费席位时要盯紧“共用额度”上限。</p>
+            <a class="link" href="https://m.okjike.com/originalPosts/6b20707ddad3a5d399f1e04d" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp2">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap3" style="--ord:6;--ord-open:3">
+          <input type="checkbox" class="tg" id="cp3" hidden>
+          <div class="card-top"><span class="badge media">英文媒体</span><span class="meta">The Decoder · 热点事件 5 来源</span></div>
+          <h3>Google 在四国上线新版 Gemini 智能体，Gemini 4 Live 全球推出后台任务</h3>
+          <p class="author">The Decoder（交叉引用 Gemini 官方公告） · 2026-12-15 02:52 CST</p>
+          <label class="toggle" for="cp3"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">Google 当地时间 12 月 14 日起在美国、加拿大、澳大利亚和韩国的手机、桌面与网页端推出新版 Gemini Agent，把提问、长期计划和后台网页任务整合进同一个持续对话中；它每天早晨会汇总邮件和日程发出简报，平时保持静默，遇到账单到期或日程冲突等急事再主动提醒，后台任务跑在谷歌云硬件隔离的虚拟机（独立沙盒环境）里，付款或发消息前需人工确认。同时，基于 Gemini 4 Live 模型的实时视频与后台任务能力已在 70 多种语言中面向全球推出。</p>
+            <div class="discussion"><strong>讨论点：</strong>与 OpenAI Skydive 直接接管用户当前电脑鼠标不同，Gemini Agent 选了一条“在云端沙盒浏览器里替你跑腿”的路，靠打通 Gmail、日历、云盘和相册来掌握个人上下文。一边抢占本地桌面，一边绑定云端个人数据，两大巨头对“下一代个人助理”的路线分歧已经摆上台面。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>智能体正在从“等你问才答”变成“每天早上主动提醒、后台自己办完事”。做内容或消费品运营，未来要考虑的不只是人怎么搜你的产品，还有用户的 AI 助理能不能顺畅比价和下单。</p>
+            <a class="link" href="https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/" target="_blank" rel="noopener noreferrer">阅读报道 →</a>
+            <label class="toggle-bottom" for="cp3">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap4" style="--ord:8;--ord-open:5">
+          <input type="checkbox" class="tg" id="cp4" hidden>
+          <div class="card-top"><span class="badge weibo">微博</span><span class="meta">32 转发 · 20 评论 · 316 赞 · 热点事件 11 来源</span></div>
+          <h3>DeepSeek 发布 V4.1-Flash-1214 开源权重，首次披露英伟达与华为昇腾 950DT 联合训练</h3>
+          <p class="author">梁赛（交叉引用 IT之家、AIGC·非著名程序员） · 2026-12-14 19:52 CST</p>
+          <label class="toggle" for="cp4"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">12 月 14 日晚，DeepSeek 正式发布并开源 V4.1-Flash-1214，网页、App 与 API 同步更新且调用价格不变。官方首次在发布页面明确透露，该模型由英伟达与华为昇腾 950DT 芯片联合训练；新版本重点强化电脑操作（OSWorld V2.1 达 83.3 分）与并行工具调用能力，在内部昇腾底层算子（直接驱动芯片做数学运算的代码）评测集上解决率达 65.3%，实测算子加速比达 3.57 倍。</p>
+            <div class="discussion"><strong>讨论点：</strong>这是今天全网来源数最多的热点事件（11 家媒体和博主同报）。博主 AIGC·非著名程序员指出，不同架构芯片混训在通信和精度对齐上难度极高，DeepSeek 把国产芯片跑通前沿模型训练与推理写进模型卡，工程突破意义大于“Flash”这个名字；同日《华尔街日报》也发文关注中美芯片混训动向。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>国产算力跑通前沿模型训练，意味着国内 AI 应用的底层供给更有退路；并行工具调用变强后，日常用国产大模型搭自动化运营脚本、批量处理任务会更稳更快。</p>
+            <a class="link" href="https://m.weibo.cn/status/5376114879106591" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp4">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap5" style="--ord:10;--ord-open:7">
+          <input type="checkbox" class="tg" id="cp5" hidden>
+          <div class="card-top"><span class="badge weibo">微博</span><span class="meta">AI Hot 评分 80/77 · 千问与苹果同日动态</span></div>
+          <h3>国行 Apple 智能今日正式上线并接入阿里千问，苹果同步因隐私争议推迟手表听音功能</h3>
+          <p class="author">张岱樾（交叉引用千问公众号、404 Media） · 2026-12-15 11:58 CST</p>
+          <label class="toggle" for="cp5"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">12 月 15 日，Apple 智能（Apple Intelligence）在中国正式面向符合条件的 iPhone、iPad 和 Mac 上线，首批支持实时翻译、写作工具、视觉智能、照片消除与通知摘要，用户可通过 Siri 直接调用阿里千问提问或在千问 App 延续对话。同日，404 Media 披露苹果宣布推迟 Apple Watch 的 Live Rewind 与 Siri Recap 两项 AI 听音功能公开推送，此前记者实测其在咖啡馆未提示便录下并总结了周围陌生人对话，已引来新罕布什尔州司法部门介入审查。</p>
+            <div class="discussion"><strong>讨论点：</strong>等了两年半的国行苹果 AI 终于落地，但微博博主张岱樾实测后认为更像“基础版”：实时翻译和照片消除国产手机两年前已普及，新一代跨 App 办事的 Siri 仍缺席，千问更像是外挂跳转而非系统级接管。海外一边因可穿戴录音踩到隐私红线，国内一边补齐合规基础功能，苹果的 AI 节奏明显两头承压。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>国内庞大的 iPhone、iPad 和 Mac 用户开始直接在系统入口通过 Siri 触达千问，对阿里系内容与服务是新的系统级分发入口；同时手表听音功能被叫停也提醒产品运营：AI 硬件采集环境信息，必须把隐私告知做在前面。</p>
+            <a class="link" href="https://m.weibo.cn/status/5376358127240521" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp5">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap6" style="--ord:12;--ord-open:9">
+          <input type="checkbox" class="tg" id="cp6" hidden>
+          <div class="card-top"><span class="badge media">英文媒体</span><span class="meta">404 Media · AI Hot 评分 90（全场最高）</span></div>
+          <h3>解封法庭文件曝光 Meta “买书切脊扫描”计划：曾拟销毁至少 300 万册纸书训 AI</h3>
+          <p class="author">404 Media（交叉引用 Ars Technica、IT之家） · 2026-12-14 23:51 CST</p>
+          <label class="toggle" for="cp6"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">最新解封的法庭文件显示，此前 Anthropic 版权案判决认为“用盗版网站书籍训练可能违法，但买下实体书切掉书脊扫描合法”后，Meta 紧急叫停了源自 Anna&#x27;s Archive 等盗版库的约 650 万本书籍数据集，转而在去年 10 月启动代号“Project Vellum”的购书扫描工程，计划在得州基地买下、切毁并扫描至少 300 万册实体书，甚至曾评估收购小型连锁书店或私人藏书库。</p>
+            <div class="discussion"><strong>讨论点：</strong>同日另两则数据与合规新闻同样刺眼：Ars Technica 披露，谷歌花 1000 万美元买下破产的 Spirit Airlines 8 万个员工邮箱、1 亿封邮件和 5 亿条 Teams 消息用于训 AI，隐私组织正敦促 FTC 介入调查；英国竞争与市场管理局（CMA）则下达临时措施，要求 Meta 暂停封杀第三方 AI 助手接入 WhatsApp。大模型的“高质量数据饥渴”和平台“入口垄断”正撞上越来越密的监管网。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>大模型公司连破产公司邮件和纸质书都要扫空，说明“真实、干净、有版权”的人类语料极度稀缺。内容平台和创作者手里积累的优质图文、社区精华帖，未来授权和反爬的议价权会更高。</p>
+            <a class="link" href="https://www.404media.co/this-is-how-meta-planned-to-buy-and-destroy-millions-of-books-to-train-ai/" target="_blank" rel="noopener noreferrer">阅读报道 →</a>
+            <label class="toggle-bottom" for="cp6">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap7" style="--ord:14;--ord-open:11">
+          <input type="checkbox" class="tg" id="cp7" hidden>
+          <div class="card-top"><span class="badge aihot">AI Hot</span><span class="meta">AI Hot 评分 76 · 路透社调查</span></div>
+          <h3>微软 IIS 漏洞曝出后约 80 个美国政府机构遭 AI 黑客入侵，安全公司称攻击提速百倍</h3>
+          <p class="author">IT之家（转述路透社，经 AI Hot 收录） · 2026-12-15 07:16 CST</p>
+          <label class="toggle" for="cp7"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">据路透社 12 月 15 日凌晨报道，黑客利用微软互联网信息服务（IIS，广泛用于托管网站和在线服务的服务器软件）近期曝光的漏洞并借助 AI 工具，短时间内攻破约 80 个美国联邦、州和地方政府机构，受害名单包括 NASA、美国能源部、专利商标局、国家公园管理局及橡树岭国家实验室等。两名黑客因不慎将操作日志暴露在公网上，才让多家安全公司追踪到完整入侵过程。</p>
+            <div class="discussion"><strong>讨论点：</strong>安全公司 SocRadar CEO 指出，借助 AI 后攻击者行动速度最高可达过去的 100 倍；Hudson Rock 估计仅这两名黑客的潜在波及机构就超 300 家，且还有更多未暴露基础设施的攻击者。同日 Wiz 研究披露 ZeroDay.Cloud 2026 比赛刚揭晓 12 个零日漏洞并发放 81 万美元奖金，AI 让攻防窗口被极度压缩。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>AI 不仅帮人提效，也在把网络攻击门槛降到极低。对互联网和运营团队而言，管理后台、第三方插件和官网服务器若不及时打补丁，很容易被自动化 AI 扫描脚本批量撞开，日常权限和账号安全务必收紧。</p>
+            <a class="link" href="https://www.ithome.com/1/041/828.htm" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+            <label class="toggle-bottom" for="cp7">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap8" style="--ord:16;--ord-open:13">
+          <input type="checkbox" class="tg" id="cp8" hidden>
+          <div class="card-top"><span class="badge aihot">AI Hot</span><span class="meta">aihot.today 极客公园 · 昨日停服后续</span></div>
+          <h3>豆包手机开卖 89 天下线系统级智能体：超 150 款 App 曾拒绝调用，用户获“不退款三选一”补偿</h3>
+          <p class="author">极客公园（经 aihot.today 收录） · 2026-12-15 收录（aihot.today）</p>
+          <label class="toggle" for="cp8"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">（昨日快讯最新进展）12 月 14 日晚 22 时，豆包手机助手正式下线系统级图形界面智能体（GUI Agent，即通过识别屏幕画面替人点击操作）服务，涉及工程样机努比亚 M153 和今年 9 月 16 日开卖、起售价 5999 元的努比亚 NaviX Ultra——距后者正式开售仅过去 89 天。目前官方给已购用户提供的补偿为“不退机、无退款”三选一：豆包加强版会员一年、努比亚平板 Pro 一台或努比亚 M153 一台。</p>
+            <div class="discussion"><strong>讨论点：</strong>极客公园复盘指出，读屏点按之所以走不通，是因为微信、淘宝、美团等超 150 款主流 App 早在 10 月起就拒绝被代操作——AI 绕开页面直接下单会截走电商和内容平台的广告位与流量入口；加上工信部 11 月 6 日印发通知明确“未经声明同意不得强制调用应用”，系统级 AI 助手今后必须走应用主动开放接口并谈分账的路。努比亚 GTM 总监徐金也在群聊公开致歉。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>这是 2026 年“跨 App 超级入口”之战最现实的一课：只要超级 App 靠广告和推荐流赚钱，就不会轻易让外部 AI 替用户点屏幕。做产品或平台运营的人要看清，未来真正的协作入口只能来自应用方主动开放接口，而不是强行读屏绕过。</p>
+            <a class="link" href="https://www.geekpark.net/news/375362" target="_blank" rel="noopener noreferrer">阅读报道 →</a>
+            <label class="toggle-bottom" for="cp8">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap9" style="--ord:18;--ord-open:15">
+          <input type="checkbox" class="tg" id="cp9" hidden>
+          <div class="card-top"><span class="badge weibo">微博</span><span class="meta">热点事件 4 来源 · 极客公园/即梦专场</span></div>
+          <h3>AI 短剧《持械入宋》播放破 180 亿，同日可灵 4.5 与 PixVerse V7 打响视频年终战</h3>
+          <p class="author">极客公园（交叉引用可灵、Artificial Analysis） · 2026-12-14 22:42 CST</p>
+          <label class="toggle" for="cp9"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">极客公园联合即梦举办的 AI 创作专场披露：今年 8 月上线的 AI 短剧《持械入宋》全网播放量已突破 180 亿次，主创仅 6 名分散在全国各地、从未见过面的非科班创作者，各自承担算力成本完成全链路创作；传统 MCN 机构 OST 传媒自 5 月起全员转战 AI，目前自产内容 80% 以上由 AI 完成。同日视频模型也密集上新：可灵发布 Kling 4.5 Preview，支持单次生成最长 45 秒视频并新增 480p 草稿模式与立体声配乐；爱诗科技 PixVerse V7 登顶 Artificial Analysis 文生视频（含音频）榜单第一。</p>
+            <div class="discussion"><strong>讨论点：</strong>《持械入宋》总制片李朝华认为，AI 让传统影视的场地、演员和预算门槛大幅下降，6 个创作者不按固定集数、按剧情独立分工也能跑出百亿流量；OST 传媒负责人李振杰则表示 AI 内容在短视频大盘正与真人此消彼长。模型能力越强（45 秒长镜头、音频同步），内容产能越爆发，竞争重心正快速回到审美、选题和故事节奏本身。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做内容和短视频运营的团队，现在已经可以用 AI 把制作成本压低一个量级；单次 45 秒生成和低成本草稿模式成熟后，把原来“拍不起”的题材拿来测自然流，会是明年极具性价比的增长打法。</p>
+            <a class="link" href="https://m.weibo.cn/status/5376157732046511" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp9">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap10" style="--ord:20;--ord-open:17">
+          <input type="checkbox" class="tg" id="cp10" hidden>
+          <div class="card-top"><span class="badge zhihu">知乎</span><span class="meta">知乎热榜第 7 · 244 万热度</span></div>
+          <h3>冯骥发声“因 AI 握有权力的人如何看待普通同胞”，知乎 244 万热度追问技术红利分配</h3>
+          <p class="author">知乎热榜问题 · 采集时在榜</p>
+          <label class="toggle" for="cp10"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">《黑神话：悟空》制作人冯骥近期观点引发知乎热议：他认为当前最核心的社会问题不再是“怎么用 AI”，而是“因 AI 握有越来越大权力的人，如何看待剩下的全体同胞”，直指技术集中后的公平与资源分配问题。该话题登上知乎热榜第 7，热度达 244 万。</p>
+            <div class="discussion"><strong>讨论点：</strong>围绕 AI 时代的职业分工，今天中外讨论也在呼应：微博博主 AIGC·非著名程序员转述 OpenAI CEO Sam Altman 最新观点称，学编程已不再是唯一正确选择，未来更稀缺的是行动力、想法、韧性和适应变化的能力；而《纽约时报》专栏作家托马斯·弗里德曼（经猫叔在硅谷转述）结束 9 天访华后认为，美国在押注“超级智能”，中国则把小模型当“AI 糖”撒进工厂提效，两种路径都在重塑普通人的工作位置。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>对于非技术背景的运营和内容人来说，这是一记提醒：工具本身很快会被拉平，真正保值的是对用户的理解、选题判断力，以及敢不敢把新技术先用到业务里做出结果的行动力。</p>
+            <a class="link" href="https://www.zhihu.com/question/2115460419850655200" target="_blank" rel="noopener noreferrer">查看问题 →</a>
+            <label class="toggle-bottom" for="cp10">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap11" style="--ord:22;--ord-open:19">
+          <input type="checkbox" class="tg" id="cp11" hidden>
+          <div class="card-top"><span class="badge zhihu">知乎</span><span class="meta">知乎热榜第 25 · 80 万热度</span></div>
+          <h3>“国模不会死，但开源模式必死？”知乎热议大模型开源商业化困境</h3>
+          <p class="author">知乎热榜问题 · 采集时在榜</p>
+          <label class="toggle" for="cp11"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">伴随 DeepSeek 连续发布开源模型、同时昨日传出 MiniMax 订阅上线自部署 DeepSeek Flash 并探索自身模型商业化节奏，知乎热榜第 25（80 万热度）出现尖锐讨论：“国模不会死，但开源模式必死”。提问者提出“闭源大模型、开源小模型可能是大势所趋”，认为头部开源模型大量调用流向了外部云和第三方算力平台，原厂自身难以收回成本。</p>
+            <div class="discussion"><strong>讨论点：</strong>值得注意的是，提问者声称“OpenRouter 上 DeepSeek 的调用量 88% 来自第三方算力”（为提问者单方转述，本报未单独核实该比例）。尽管如此，这个痛点在行业内确实普遍存在：开源模型帮大家把 API 价格打下来、也帮芯片生态做了验证，但钱很多时候被卖算力、卖云服务和做订阅聚合的中间商赚走，开源厂商如何建立稳定的自我造血机制，正成为 2027 年前的最大悬念。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>如果以后大厂都把最顶尖的旗舰模型留给闭源付费、只把小模型拿来开源引流，应用层运营在选型时就要有心理准备：免费或极低价调用顶级模型的窗口不会永远敞开，商业化产品得尽早算清客单价和毛利。</p>
+            <a class="link" href="https://www.zhihu.com/question/2115079516548876000" target="_blank" rel="noopener noreferrer">查看问题 →</a>
+            <label class="toggle-bottom" for="cp11">收起 ▴</label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>GitHub 新鲜项目</h2><span>3 个 · 今日 Trending</span></div>
+      <div class="grid cols-3">
+        <article class="card" id="ar0" style="--ord:0;--ord-open:-3">
+          <input type="checkbox" class="tg" id="cr0" hidden>
+          <div class="card-top"><span class="badge github">GitHub</span><span class="meta">105,083 stars · 今日 +1,514</span></div>
+          <h3>heygen-com/hyperframes</h3>
+          <p class="author">TypeScript</p>
+          <p class="tagline">HeyGen 开源的 AI 视频编辑器：可以剪辑自己的视频素材，也能直接让 Claude Code、Codex 或免费 Studio 应用生成并改写视频，通过写 HTML 渲染导出 MP4。</p>
+          <label class="toggle" for="cr0"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">HeyGen 开源的 AI 视频编辑器：可以剪辑自己的视频素材，也能直接让 Claude Code、Codex 或免费 Studio 应用生成并改写视频，通过写 HTML 渲染导出 MP4。</p>
+            <div class="discussion"><strong>为什么值得看：</strong>把视频剪辑从“手动拖时间轴”变成“写指令和代码改视频”，让 AI 助手也能直接参与成片制作和批量改版。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做短视频、活动宣传片或口播切片的运营团队，可以把固定版式的批量剪辑交给它，省下大量重复剪片时间。</p>
+            <a class="link" href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener noreferrer">打开项目 →</a>
+            <label class="toggle-bottom" for="cr0">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ar1" style="--ord:2;--ord-open:-1">
+          <input type="checkbox" class="tg" id="cr1" hidden>
+          <div class="card-top"><span class="badge github">GitHub</span><span class="meta">80,197 stars · 今日 +496</span></div>
+          <h3>Alishahryar1/free-claude-code</h3>
+          <p class="author">Python</p>
+          <p class="tagline">把 Claude Code、Codex、Antigravity 等十余款 AI 编程与助手工具接入免费额度池（项目自称提供超 13 亿免费 tokens），支持终端、桌面、手机和浏览器原生会话及语音交互。</p>
+          <label class="toggle" for="cr1"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">把 Claude Code、Codex、Antigravity 等十余款 AI 编程与助手工具接入免费额度池（项目自称提供超 13 亿免费 tokens），支持终端、桌面、手机和浏览器原生会话及语音交互。</p>
+            <div class="discussion"><strong>为什么值得看：</strong>帮个人和小团队零成本体验多款主流 AI Agent 工具，降低了平时测试和对比不同工作流的试错门槛。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>非技术背景的运营想自己摸索 AI 自动化工具又不想一上来就开高价会员，可以先拿这类聚合方案在本地低成本试水（注意遵守各平台服务条款）。</p>
+            <a class="link" href="https://github.com/Alishahryar1/free-claude-code" target="_blank" rel="noopener noreferrer">打开项目 →</a>
+            <label class="toggle-bottom" for="cr1">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ar2" style="--ord:4;--ord-open:1">
+          <input type="checkbox" class="tg" id="cr2" hidden>
+          <div class="card-top"><span class="badge github">GitHub</span><span class="meta">30,013 stars · 今日 +95</span></div>
+          <h3>openai/skills</h3>
+          <p class="author">Python</p>
+          <p class="tagline">OpenAI 官方推出的 Codex 技能目录（Skills Catalog），把常用任务流程打包成一个个标准化的“技能包”，方便团队复用和分享。</p>
+          <label class="toggle" for="cr2"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">OpenAI 官方推出的 Codex 技能目录（Skills Catalog），把常用任务流程打包成一个个标准化的“技能包”，方便团队复用和分享。</p>
+            <div class="discussion"><strong>为什么值得看：</strong>当“技能包”成为通用格式后，不会写代码的人也能直接拿别人调好的现成流程，让 AI 按固定标准干活。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做团队赋能或知识管理的人，可以把日常写周报、查数据、整理竞品的过程沉淀成可复用模板，减少反复调提示词的成本。</p>
+            <a class="link" href="https://github.com/openai/skills" target="_blank" rel="noopener noreferrer">打开项目 →</a>
+            <label class="toggle-bottom" for="cr2">收起 ▴</label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="takeaway">
+      <h2>今日观察</h2>
+      <div class="takeaway-grid">
+        <div class="takeaway-item"><span>01</span><p><strong>AI 基建开始靠账期与预付款硬撑。</strong> 甲骨文单季负自由现金流 244 亿美元却宣称资金充足，英伟达给亚马逊 12 个月账期、给 Meta 90 天账期：算力链条正在把现金压力往供应链上下游分摊，商业化回血速度将决定明年谁能继续扩产。</p></div>
+        <div class="takeaway-item"><span>02</span><p><strong>桌面智能体提速，但入口博弈远未结束。</strong> OpenAI Skydive 靠视频流把控电脑单步响应提速最高 26 倍，Google Gemini 在云端沙盒替你跑腿；另一边豆包手机开卖 89 天便因超 150 款 App 拒调而停服——AI 替人办事，技术上快起来很容易，商业上谁让出流量入口才是真正的死结。</p></div>
+        <div class="takeaway-item"><span>03</span><p><strong>内容与语料成了最稀缺的硬通货。</strong> Meta 买数百万册纸书切脊扫描、谷歌花千万美元买破产航司邮件，另一头 6 人团队靠 AI 做出 180 亿播放短剧：AI 把制作成本打下去的同时，真正有版权、有审美、有真实人类判断力的内容反而更值钱。</p></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>数据采集时间：2026-12-15 15:04 CST · 时间窗口：2026-12-14 15:01 至 2026-12-15 15:01（北京时间） · <a class="archive-link" href="./">查看往期日报 →</a></p>
+      <p>说明：X、微博、知乎、即刻内容均来自公开帖子；AI Hot（aihot.news 官方接口）、aihot.today、GitHub Trending 为公开页面或接口。本期 X 全部 14 个关注账号均未采到新帖（页面返回空，可能受平台页面限制）。36Kr 部分页面及量子位可灵原文因需渲染或连接超时未直接打开，相关内容已改用官方动态、Artificial Analysis 或极客公园等公开来源交叉核实；标注“经 AI Hot 收录”“转述”或“提问者称”的条目，摘要依据该来源，未逐一核对原始文件（如知乎提问者提及的 OpenRouter 88% 调用比例本报未单独核实）。豆包手机停服为 12 月 14 日消息的今日深度追踪后续。小红书需要登录，未纳入。互动数为采集时页面显示值。本报只报道市场事实与出处，不构成任何投资建议。</p>
+    </footer>
+  </main>
+  <script>
+  // 点卡片底部的“收起”：收起后把页面滚回这张卡片，免得跳到不相干的位置（没有这段脚本也能收起，只是不会自动滚回）
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".toggle-bottom");
+    if (b) setTimeout(function () { b.closest("article").scrollIntoView({ block: "start" }); }, 0);
+  });
+  </script>
+</body>
+</html>
