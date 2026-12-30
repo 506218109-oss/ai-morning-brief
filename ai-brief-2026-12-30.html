@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 早报 · 2026-12-30</title>
+  <style>
+:root {
+--ink: #171717; --muted: #6b7280; --paper: #f5f2ea; --card: #fff;
+--line: #e7e2d8; --jike: #f5c542; --zhihu: #1772f6; --x: #111;
+--weibo: #ff8200; --green: #0f766e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; line-height: 1.7; }
+a { color: inherit; }
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 18px 56px; }
+.hero { position: relative; overflow: hidden; background: #111827; color: #fff; border-radius: 28px; padding: 42px; box-shadow: 0 20px 50px rgba(17,24,39,.16); }
+.hero::after { content: ""; position: absolute; width: 360px; height: 360px; right: -90px; top: -150px; background: radial-gradient(circle, rgba(245,197,66,.58), rgba(245,197,66,0) 68%); }
+.eyebrow { position: relative; z-index: 1; color: #f5c542; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; }
+.hero h1 { position: relative; z-index: 1; margin: 12px 0 4px; font-size: clamp(38px, 7vw, 72px); line-height: 1.05; letter-spacing: -.04em; }
+.date { position: relative; z-index: 1; margin: 0 0 18px; color: #d1d5db; font-size: 15px; }
+.date .archive-link { color: #f5c542; text-decoration: none; font-weight: 600; }
+.date .archive-link:hover, footer .archive-link:hover { text-decoration: underline; }
+footer .archive-link { color: var(--green); text-decoration: none; font-weight: 600; }
+.lead { position: relative; z-index: 1; max-width: 760px; margin: 0; color: #f3f4f6; font-size: 17px; }
+.hero-tags { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.hero-tags span { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); padding: 5px 11px; border-radius: 999px; font-size: 13px; }
+section { margin-top: 34px; }
+h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.section-head span { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.section-head h2 { white-space: nowrap; flex-shrink: 0; }
+.summary { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px 26px; box-shadow: 0 8px 26px rgba(23,23,23,.05); }
+.summary h2 { margin-bottom: 12px; }
+.summary ol { margin: 0; padding-left: 22px; }
+.summary li { margin: 8px 0; }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: start; }
+.grid.cols-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.grid.six { grid-template-columns: repeat(6,minmax(0,1fr)); }
+.grid.six > .card { grid-column: span 3; }
+.grid.six > .card.third { grid-column: span 2; }
+.card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: 0 8px 24px rgba(23,23,23,.045); }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800; color: #111; background: #e5e7eb; white-space: nowrap; }
+.badge.jike { background: var(--jike); }
+.badge.zhihu { background: var(--zhihu); color: #fff; }
+.badge.x { background: var(--x); color: #fff; }
+.badge.weibo { background: var(--weibo); color: #fff; }
+.badge.github { background: #24292f; color: #fff; }
+.badge.aihot { background: #ef4444; color: #fff; }
+.badge.media { background: #6d28d9; color: #fff; }
+.meta { color: var(--muted); font-size: 12px; text-align: right; }
+.card h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.4; letter-spacing: -.015em; }
+.author { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+.summary-text { margin: 0 0 14px; color: #333; }
+.discussion { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); color: #444; font-size: 14px; }
+.discussion strong { color: var(--green); }
+.toggle, .toggle-bottom, .tagline { display: none; }
+.more { display: flex; flex-direction: column; }
+.impact { margin: 12px 0 0; padding: 10px 12px; background: #f0fdf4; border-radius: 12px; color: #14532d; font-size: 14px; }
+.impact strong { color: #15803d; }
+.link { display: inline-block; margin-top: 14px; color: #0f766e; font-weight: 700; text-decoration: none; font-size: 14px; }
+.link:hover { text-decoration: underline; }
+.takeaway { background: #0f766e; color: #fff; border-radius: 24px; padding: 26px; }
+.takeaway h2 { color: #fff; }
+.takeaway-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 18px; }
+.takeaway-item { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 16px; }
+.takeaway-item span { display: block; color: #a7f3d0; font-size: 12px; font-weight: 800; letter-spacing: .12em; margin-bottom: 8px; }
+.takeaway-item p { margin: 0; color: #ecfdf5; font-size: 14px; }
+footer { margin-top: 28px; color: var(--muted); font-size: 12px; text-align: center; }
+@media (max-width: 760px) {
+.page { padding: 12px 10px 36px; }
+.hero { padding: 20px 16px; border-radius: 20px; }
+.hero h1 { margin: 8px 0 4px; font-size: 32px; }
+.date { margin: 0 0 10px; font-size: 13.5px; }
+.lead { font-size: 14px; line-height: 1.55; }
+.hero-tags { gap: 5px; margin-top: 12px; }
+.hero-tags span { padding: 3px 8px; font-size: 11.5px; line-height: 1.35; }
+section { margin-top: 18px; }
+.summary { padding: 14px 12px; border-radius: 18px; }
+.summary h2 { font-size: 18px; margin-bottom: 6px; }
+.summary ol { padding-left: 16px; }
+.summary li { margin: 5px 0; font-size: 13.5px; line-height: 1.55; }
+.section-head { flex-direction: column; align-items: flex-start; gap: 1px; margin-bottom: 8px; }
+.section-head h2 { font-size: 18px; }
+.section-head span { white-space: normal; font-size: 11.5px; line-height: 1.4; }
+.takeaway-grid { grid-template-columns: 1fr; }
+/* 兜底：不支持 :has() 的旧浏览器，保持单列完整卡片 */
+.grid, .grid.cols-3, .grid.six { grid-template-columns: 1fr; }
+.grid.six > .card, .grid.six > .card.third { grid-column: auto; }
+.card { padding: 13px 12px; }
+}
+@supports selector(:has(*)) {
+@media screen and (max-width: 760px) {
+/* 手机：两列“标题卡”，点一下在原位展开成整行看全文 */
+html { overflow-anchor: none; }
+.grid, .grid.cols-3, .grid.six { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; grid-auto-flow: dense; align-items: stretch; }
+.grid > .card { order: var(--ord); }
+.grid > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.card { position: relative; padding: 10px 10px 8px; border-radius: 13px; scroll-margin-top: 10px; }
+.card-top { margin-bottom: 5px; gap: 6px; }
+.badge { padding: 2px 7px; font-size: 10.5px; line-height: 1.35; }
+.meta { font-size: 11px; line-height: 1.35; }
+.card .meta, .card .author, .card .more { display: none; }
+.card h3 { margin: 0; font-size: 13.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.card .tagline { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 4px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+.tg:checked ~ .tagline { display: none; }
+.toggle { display: block; margin-top: auto; padding-top: 5px; color: var(--green); font-size: 11px; font-weight: 700; cursor: pointer; }
+.toggle::before { content: ""; position: absolute; inset: 0; }
+.toggle .t-close { display: none; }
+.tg:checked ~ .more { display: flex; }
+.tg:checked ~ .card-top .meta, .tg:checked ~ .author { display: block; }
+.tg:checked ~ h3 { margin: 0 0 4px; font-size: 16px; line-height: 1.4; }
+.tg:checked ~ .author { margin: 0 0 8px; font-size: 12px; }
+.tg:checked ~ .toggle { margin-top: 0; padding: 6px 0 8px; font-size: 12px; }
+.tg:checked ~ .toggle::before { display: none; }
+.tg:checked ~ .toggle .t-open { display: none; }
+.tg:checked ~ .toggle .t-close { display: inline; }
+.tg:checked ~ .more .summary-text { margin: 0 0 10px; font-size: 13.5px; line-height: 1.55; }
+.tg:checked ~ .more .discussion { margin-top: 10px; padding-top: 10px; font-size: 13px; line-height: 1.55; }
+.tg:checked ~ .more .impact { margin-top: 10px; padding: 8px 10px; border-radius: 10px; font-size: 13px; line-height: 1.55; }
+.tg:checked ~ .more .link { margin-top: 10px; font-size: 13px; }
+.tg:checked ~ .more .toggle-bottom { display: block; margin-top: 12px; padding: 10px 0 4px; border-top: 1px dashed var(--line); color: var(--green); font-size: 12.5px; font-weight: 700; text-align: center; cursor: pointer; }
+.grid > .card:has(.tg:checked) { grid-column: 1 / -1; padding: 13px 12px; order: var(--ord-open); }
+}
+}
+
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">DAILY AI BRIEF · 正式版</div>
+      <h1>AI 早报</h1>
+      <p class="date">2026 年 12 月 30 日 · 周三 · <a class="archive-link" href="./">往期日报 →</a></p>
+      <p class="lead">给不懂技术、但想跟上 AI 的人：今天大家主要在聊什么，以及这些变化为什么值得关心。</p>
+      <div class="hero-tags"><span>谷歌模型失窃</span><span>算力债务</span><span>Anthropic 指纹</span><span>Qwen-Image-3.5</span><span>Kimi Flash</span></div>
+    </header>
+
+    <section class="summary">
+      <h2>今天先看这 3 件事</h2>
+      <ol>
+        <li><strong>谷歌两款大模型代码被盗，股价跌 1.6%。</strong> 黑客圣诞期间利用员工凭证漏洞侵入云测试环境，Alphabet 已向美证监会披露为重大事件，FBI 介入调查。</li>
+        <li><strong>甲骨文拟借 157 亿美元买芯片。</strong> 《The Information》称其向博通安排贷款采购 OpenAI 定制推理芯片 Jalapeño 并出租；另据统计，今夏以来 AI 调用量涨 89% 但总支出持平。</li>
+        <li><strong>Anthropic 再曝客户端指纹采集。</strong> 刚为桌面端检测致歉，开发者又在修复版中查出 Sift 等两套识别机制，近 1.8 万个开源仓库已加入 MITNC 抵制。</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>平台热帖</h2><span>12 条 · AI Hot 3 · 英文媒体 3 · 知乎 2 · 微博 2 · 即刻 2</span></div>
+      <div class="grid">
+        <article class="card" id="ap0" style="--ord:0;--ord-open:-3">
+          <input type="checkbox" class="tg" id="cp0" hidden>
+          <div class="card-top"><span class="badge aihot">AI Hot</span><span class="meta">AI Hot 评分 78 · 多源同报</span></div>
+          <h3>谷歌披露 Gemini 4 两款模型代码圣诞期间被盗，FBI 介入调查、股价下跌 1.6%</h3>
+          <p class="author">IT之家（转述彭博社，经 AI Hot 检索收录） · 2026-12-30 07:34 CST</p>
+          <label class="toggle" for="cp0"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">据彭博社 12 月 30 日报道及谷歌官方披露，12 月 24 日至 25 日圣诞假期期间，攻击者利用涉及员工登录凭证的漏洞，侵入部署 Gemini 模型的独立云端测试环境，拷走了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 部分版本的代码副本（两款模型均于今年 11 月发布，Carbon 主打谷歌最强网络安全能力）。谷歌发现后已阻断访问，称未发现模型被篡改、内部人员涉案或客户与训练数据被访问的迹象，也未波及未发布的新一代模型。目前美国联邦调查局（FBI）已介入调查，谷歌母公司 Alphabet 在提交给美国证监会的 8-K 文件中将其列为“重大网络安全事件”；当地时间 12 月 29 日谷歌股价下跌 1.6%。</p>
+            <div class="discussion"><strong>讨论点：</strong>The Verge 指出，谷歌未回应究竟是否包含模型权重（权重是决定 AI 模型输出能力的核心参数，一旦泄露风险极大）。微博博主宝玉xp 核对谷歌公告和 8-K 文件后指出，官方通篇只写“代码副本”，既没说权重丢了也没说没丢；微博博主梁赛称网传流出约 5.02TB 的 Carbon 模型权重文件（该传言真实性未获证实）。微博博主 tombkeeper 则评论称，自己先前预言的“大模型厂商被入侵窃取未公开成果或权重”正变成现实。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>大模型公司自身的安全边界正在受到实战检验。对于把核心业务或客户数据接入云端 AI 的团队来说，企业级账号权限管理、凭证轮换和异常访问监测必须提到日常优先级。</p>
+            <a class="link" href="https://www.ithome.com/1/049/450.htm" target="_blank" rel="noopener noreferrer">阅读转述 →</a>
+            <label class="toggle-bottom" for="cp0">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap1" style="--ord:2;--ord-open:-1">
+          <input type="checkbox" class="tg" id="cp1" hidden>
+          <div class="card-top"><span class="badge aihot">AI Hot</span><span class="meta">AI Hot 评分 61 · 转述 The Information</span></div>
+          <h3>甲骨文拟向博通借款至多 157 亿美元，采购 OpenAI 定制推理芯片并出租</h3>
+          <p class="author">IT之家（转述 The Information，经 AI Hot 检索收录） · 2026-12-30 11:37 CST</p>
+          <label class="toggle" for="cp1"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">据《The Information》12 月 30 日报道，知情人士透露甲骨文已安排向博通借款至多 157 亿美元（约合人民币 1,049.11 亿元），用于采购 OpenAI 与博通联合设计的定制数据中心推理芯片 Jalapeño（推理指模型训练好之后实际对外响应用户提问的过程）。报道称，甲骨文或将直接持有这批芯片并出租给 OpenAI，总采购规模可能超过上述贷款额度。此外，甲骨文与英伟达曾就为 OpenAI 融资采购额外芯片进行单独磋商，但双方在融资结构上存在分歧，进展尚不明确。</p>
+            <div class="discussion"><strong>讨论点：</strong>巨额举债买算力的模式正在引发更多警惕。同日 The Verge 发文分析，受英伟达投资和算力订单扶持的一批新兴 AI 云厂商（如 CoreWeave、Nscale 等）将在 2027 年面临严峻的债务与融资压力；同时在 Megaspeed 芯片流向争议后，英伟达正考虑改为直接向客户出租芯片而非出售，这可能让原本的“金主”反过来成为新兴云厂商的直接竞争对手。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>上游算力正在靠越来越复杂的举债和租赁绑定来支撑，一旦下游推理收费打不开或利率走高，云服务价格和供给稳定性都可能出现波动，选型时最好保留多云切换余地。</p>
+            <a class="link" href="https://www.ithome.com/1/049/591.htm" target="_blank" rel="noopener noreferrer">阅读转述 →</a>
+            <label class="toggle-bottom" for="cp1">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap2" style="--ord:4;--ord-open:1">
+          <input type="checkbox" class="tg" id="cp2" hidden>
+          <div class="card-top"><span class="badge media">英文媒体</span><span class="meta">TechCrunch · 公开报道</span></div>
+          <h3>TechCrunch：2027 年 AI 用起来更便宜、建起来更昂贵，调用量涨 89% 但总支出持平</h3>
+          <p class="author">TechCrunch · 2026-12-29 23:45 CST</p>
+          <label class="toggle" for="cp2"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">TechCrunch 采访多位投资人与基础设施创业者展望 2027 年：自今年夏季以来，行业 Token（AI 处理文字的计算与计费单位）消耗量飙升 89%，但整体 Token 支出却几乎持平——效率提升与开源权重模型的追赶，正在削弱闭源大模型的溢价能力。摩根大通分析师指出，客户对话中“如何量化 AI 投资回报”依然模糊；HFS 与 Rackspace 今年 11 月的调研显示，仅 58% 高级决策者看到效率提升、42% 看到成本下降，真正带来营收增长的只有 21%。</p>
+            <div class="discussion"><strong>讨论点：</strong>受访者认为 AI 正在形成“K 型分化”：顶端是昂贵的闭源前沿模型，底端是性能已经够用的低价开源模型，企业正开始用后者替代前者。与此同时，芯片紧缺、电力基建与高利率正在推高算力建设成本，多位投资人预计 2027 年 AI 云厂商将因债务和利润率承压而出现整合。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>“AI 越便宜，大家就花得越多”的旧假设正在松动。做业务落地时，与其迷信最贵的前沿模型，不如先测一测平价或开源模型能不能满足八成场景，把省下来的预算留给真正能拉动收入的环节。</p>
+            <a class="link" href="https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/" target="_blank" rel="noopener noreferrer">阅读报道 →</a>
+            <label class="toggle-bottom" for="cp2">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap3" style="--ord:6;--ord-open:3">
+          <input type="checkbox" class="tg" id="cp3" hidden>
+          <div class="card-top"><span class="badge media">英文媒体</span><span class="meta">TechCrunch · 公开报道（知乎 177 万热度）</span></div>
+          <h3>Meta 首席 AI 官闭门录音曝光：称 AI 创业比人强，事后公开致歉“用词愚蠢”</h3>
+          <p class="author">TechCrunch · 2026-12-30 08:02 CST</p>
+          <label class="toggle" for="cp3"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">据《纽约时报》12 月 29 日及 TechCrunch 报道，一段今年夏天在 Greenoaks 闭门活动上录制的 45 分钟音频曝光：Meta 29 岁的首席 AI 官 Alexandr Wang 对创业者表示，AI 创办企业会比人类做得更好，还担忧少数 AI 巨头会“像吸干骨髓一样”掏空其余经济，这也是他离开估值超 290 亿美元的 Scale AI、加入 Meta 的原因之一。他设想未来由政府再分配 AI 创造的财富，“也许世界会变成挪威那样”。因录音中使用了“愚蠢”等冒犯人类智力的词汇，Wang 在 X 上公开道歉称“用词愚蠢且错误”，但认为报道断章取义。</p>
+            <div class="discussion"><strong>讨论点：</strong>活动主持人、Greenoaks 创始人 Neil Mehta 出面证实，当时是自己故意用挑衅性假设追问才引发这番言论。该话题同步冲上知乎热榜第 12（177 万热度），知乎提问还对照了扎克伯格今年 8 月的公开信——扎克伯格曾表示无法理解“有人明明相信 AI 会消灭大多数工作却还要加速制造它”。此外，微博博主猫叔在硅谷提醒，国内媒体普遍把 Alexandr Wang 写成“汪滔”，但他本人并未确认过这一中文名。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>科技高管台前说“AI 帮打工人提效”、台后谈“巨头接管经济”的反差最容易引爆公众反感。做品牌公关和社区运营时，内部话术与对外口径不一致的风险正在放大。</p>
+            <a class="link" href="https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/" target="_blank" rel="noopener noreferrer">阅读报道 →</a>
+            <label class="toggle-bottom" for="cp3">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap4" style="--ord:8;--ord-open:5">
+          <input type="checkbox" class="tg" id="cp4" hidden>
+          <div class="card-top"><span class="badge media">英文媒体</span><span class="meta">TechCrunch · 独家专访</span></div>
+          <h3>何小鹏接受 TechCrunch 专访：小鹏人形机器人明年 1 月量产，预计三四年内利润超汽车</h3>
+          <p class="author">TechCrunch · 2026-12-30 04:15 CST</p>
+          <label class="toggle" for="cp4"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">小鹏汽车创始人兼 CEO 何小鹏在接受 TechCrunch 专访时表示，预计小鹏的人形机器人业务将在三到四年内贡献超过汽车业务的利润。小鹏计划于 2027 年 1 月启动人形机器人 IRON 的量产，先面向服装店、药店、博物馆等商业客户，用于迎宾、导购和讲解，再逐步进入家庭消费市场，并计划在 2027 年第一季度让 IRON 在离线状态下支持 30 至 40 种语言交互。</p>
+            <div class="discussion"><strong>讨论点：</strong>何小鹏称小鹏汽车约 75% 的自动驾驶技术（导航、避障与 AI 计算架构）可复用到人形机器人上，但机器人硬件比汽车更复杂：汽车量产后最快 8 周就能交付，机器人则还需持续迭代运动控制和训练数据。同日国内也有商业化进展：据量子位报道，乐享科技旗下元点机器人在苏州完成全球首个 5,000 台消费级人形机器人 M1 量产下线交付，并向媒体开放了日产能超 100 台的自建工厂。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>具身智能正从演示视频走向门店导购、家庭陪伴等真实商业场景。做线下零售、门店服务或本地生活运营的人，可以开始留意这类机器人在门店接待和引流中的实际成本与效果。</p>
+            <a class="link" href="https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/" target="_blank" rel="noopener noreferrer">阅读专访 →</a>
+            <label class="toggle-bottom" for="cp4">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap5" style="--ord:10;--ord-open:7">
+          <input type="checkbox" class="tg" id="cp5" hidden>
+          <div class="card-top"><span class="badge zhihu">知乎</span><span class="meta">知乎热榜第 13 · 172 万热度</span></div>
+          <h3>Anthropic 刚为桌面端检测致歉，Claude 又被开发者查出两套设备指纹系统</h3>
+          <p class="author">知乎热榜问题 · 采集时在榜</p>
+          <label class="toggle" for="cp5"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">12 月 29 日 Anthropic 刚为 Claude Desktop 隐藏反欺诈模块 Umber Finch 致歉并在 20.3155.2 版中移除相关代码，12 月 30 日 Reddit 开发者（u/Present_Hawk5463）又在该修复版中查出两套设备指纹采集机制：一套名为 Sift，通过请求一张 43 字节的 1×1 像素图片在网址中携带 79 项参数（含屏幕尺寸、内存、CPU 线程数、时区、无痕模式与广告拦截检测等）；另一套 Glistening Summit 则包含受保护的 WebAssembly 模块，可采集 23 项浏览器与图形指纹并提交至与 Umber Finch 相同的接口，Windows 安装包已移除后者但仍保留 Sift。</p>
+            <div class="discussion"><strong>讨论点：</strong>微博博主梁赛吐槽 Anthropic 声明“扭捏着变相承认但不认错”。更值得关注的是开源社区的持续抵制：据 IT之家援引追踪站 MITNC.fyi 统计，截至 12 月 29 日发稿，全球已有 17,908 个 GitHub 公开仓库（来自 4,544 名开发者、累计 239,013 个 Star）采用“MIT + NO CLAUDE（MITNC）”协议限制 Anthropic 使用其代码，引发情绪的除了本次风波，还包括此前购买实体书切脊扫描后销毁的版权争议。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>隐私和透明度的信任一旦出现裂痕，单靠“下架一个模块”很难平息质疑。平台做反作弊和风控时，如果保留了多层静默采集，反而会在核心用户群里埋下更大的舆情定时炸弹。</p>
+            <a class="link" href="https://www.zhihu.com/question/2121624287287173600" target="_blank" rel="noopener noreferrer">查看问题 →</a>
+            <label class="toggle-bottom" for="cp5">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap6" style="--ord:12;--ord-open:9">
+          <input type="checkbox" class="tg" id="cp6" hidden>
+          <div class="card-top"><span class="badge zhihu">知乎</span><span class="meta">知乎热榜第 6 · 239 万热度</span></div>
+          <h3>中日友好医院部署阿里达摩院影像 AI，患者做肺部 CT 顺便筛查出胰腺疾病风险</h3>
+          <p class="author">知乎热榜问题 · 采集时在榜</p>
+          <label class="toggle" for="cp6"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">近日一位网友发帖称，母亲在中日友好医院做肺部 CT 后，医生看肺结节称无大碍，几天后却收到短信建议前往肝胆胰外科进一步检查。据评论区医生（杨主任）介绍，医院近期部署了阿里达摩院的医疗影像 AI，能够在患者做胸腹部 CT 时“顺便”进行多器官病变筛查，且无需患者额外再做一次 CT 检查。</p>
+            <div class="discussion"><strong>讨论点：</strong>这条生活向真实案例冲上知乎热榜第 6。讨论主要聚焦在三个实际问题上：胸部 CT 并未拍全胰腺时 AI 是通过哪些蛛丝马迹识别异常的；还有哪些疾病可以这样“顺便”查出来；以及这种不需要患者额外拍 CT 的模式，能否成为未来医院的常规操作。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>最容易赢得普通人好感的 AI 应用，往往不是新奇聊天机器人，而是嵌入现有流程、不增加用户动作却解决痛点的“顺便服务”。做用户服务和召回机制时，这种无感嵌入思路非常值得借鉴。</p>
+            <a class="link" href="https://www.zhihu.com/question/2121202620434085000" target="_blank" rel="noopener noreferrer">查看问题 →</a>
+            <label class="toggle-bottom" for="cp6">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap7" style="--ord:14;--ord-open:11">
+          <input type="checkbox" class="tg" id="cp7" hidden>
+          <div class="card-top"><span class="badge aihot">AI Hot</span><span class="meta">极客公园实测（经 aihot.today 收录）</span></div>
+          <h3>月之暗面发布首款 Flash 模型 K3.2 Flash：定价与 DeepSeek 拉平，主打 Pro 编排 + Flash 执行</h3>
+          <p class="author">极客公园（经 aihot.today 收录） · 2026-12-30 上午发布</p>
+          <label class="toggle" for="cp7"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">12 月 30 日上午，月之暗面正式发布旗下首款轻量高速模型 K3.2 Flash，支持 100 万 Token 上下文以及原生图片、视频输入。国内 API 定价为每百万 Token 输入 2 元、输出 8 元、缓存命中输入 0.04 元（与 DeepSeek V4.1 Flash 高峰时段完全一致，区别在于后者有闲时半价；海外定价为输入 0.30 美元、输出 1.20 美元），相比今年 7 月发布的 K3（输出 100 元）大幅降价。模型已在华为昇腾 950DT 和平头哥真武 M890 上完成优化适配。</p>
+            <div class="discussion"><strong>讨论点：</strong>极客公园指出，头部厂商已全部补齐“旗舰 + Flash”高低搭配，OpenRouter 数据显示近期 Token 消耗前八的模型中有五款是 Flash。月之暗面给出的落地用法是让 K3.1 Pro 负责拆解调度，再派 10 个 K3.2 Flash 子智能体并行干活：在官方的 72 场景 Blender 重建案例中，耗时从 3.5 小时缩至 1.8 小时、Token 用量减少约 65%。不过极客公园实测发现，用它直接根据门店照片生成三维工程仍会几何碎裂，且官方也提示存在过度解释、偶尔越界访问目录等局限。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>“贵模型做规划、便宜模型批量执行”已经成为行业标准降本架构。内容或运营团队在搭自动化工作流（如批量文档整理、信息抽取）时，完全可以把执行层换成 Flash 级模型来压成本。</p>
+            <a class="link" href="https://www.geekpark.net/news/376140" target="_blank" rel="noopener noreferrer">阅读实测 →</a>
+            <label class="toggle-bottom" for="cp7">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap8" style="--ord:16;--ord-open:13">
+          <input type="checkbox" class="tg" id="cp8" hidden>
+          <div class="card-top"><span class="badge weibo">微博</span><span class="meta">3 转发 · 8 评论 · 7 赞（多位博主及外媒同报）</span></div>
+          <h3>阿里发布图像生成与编辑模型 Qwen-Image-3.5：连改百轮不走样，支持透明底图与 10 图融合</h3>
+          <p class="author">AIGC·非著名程序员 · 2026-12-30 18:36 CST</p>
+          <label class="toggle" for="cp8"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">12 月 30 日阿里发布新一代图像生成与编辑一体模型 Qwen-Image-3.5，支持文生图、图生图和多轮连续编辑。据博主整理与官方演示：模型可连续编辑 100 轮以上仍保持人脸、文字与背景稳定；一次最多输入 10 张参考图合成统一画面；支持直接输出带透明通道的 PNG 图片，便于直接用于海报、PPT 或游戏素材；同时支持数十种语言直接排版进画面。</p>
+            <div class="discussion"><strong>讨论点：</strong>根据 AI Hot 检索到的 Qwen 官方账号及 MarkTechPost 信息，该模型在 Artificial Analysis 图像编辑榜已升至第 5（上一代 3.0-Pro 排第 31），“添加/移除/替换物体”单项排第 1；文生图排第 8。目前模型仅通过云端托管 API 提供、暂未开源，定价降至每千张输出图 12 美元（上一代为 40 美元），编辑输入图每千张 8 美元。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>电商运营和视觉设计最头疼的两个难题——“AI 改两下人脸商品就变形”和“生成完还得自己抠透明背景”——正在被新模型直接解决，高频改图和跨语言物料本地化的效率会明显提高。</p>
+            <a class="link" href="https://m.weibo.cn/status/5381893945295967" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp8">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap9" style="--ord:18;--ord-open:15">
+          <input type="checkbox" class="tg" id="cp9" hidden>
+          <div class="card-top"><span class="badge weibo">微博</span><span class="meta">3 位关注博主转发 · 热点辟谣</span></div>
+          <h3>传字节 Seedance 3.0 春节前后推出，火山引擎相关负责人辟谣“ARR 45 亿美元”与芯片传闻</h3>
+          <p class="author">蚁工厂 · 2026-12-30 19:57 CST</p>
+          <label class="toggle" for="cp9"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">《晚点 LatePost》12 月 30 日报道称，字节计划在 2027 年春节前后推出视频生成模型 Seedance 3.0，参数规模“前所未见”并重点强化 Agent 功能；报道还称 Seedance 年化经常性收入（ARR）下半年一度接近 45 亿美元、目前已回落，且字节近期获得的华为昇腾 950 芯片主要用于 Seedance 推理。当晚字节跳动相关负责人刘星公开发文辟谣，称《晚点》报道不实：Seedance 作为 DiT 架构模型主要使用早期搜推广业务留下的老旧芯片推理，未使用近期获得的国产高端算力；且“ARR 接近 45 亿美元”的说法完全错误、与实际差距较大。</p>
+            <div class="discussion"><strong>讨论点：</strong>刘星同时补充，字节早在 2024 年就用国产卡在豆包上跑大规模推理，2025 年又用国产卡完成了大语言模型大规模训练。今天包括蚁工厂、AIGC·非著名程序员、梁斌penny 和张岱樾在内的多位关注博主均转发了这份辟谣。另据 AI Hot 检索，字节今日还发布了可编程世界模型 SeedWorld 1.0 预览版，面向受邀企业伙伴开放。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>国内 AI 赛道关于“收入数字”和“国产芯片用量”的二手消息极易被放大甚至失真。做行业竞品调研或写商业分析时，涉及未上市公司的收入传闻务必留足核实余地。</p>
+            <a class="link" href="https://m.weibo.cn/status/5381914330662416" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp9">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap10" style="--ord:20;--ord-open:17">
+          <input type="checkbox" class="tg" id="cp10" hidden>
+          <div class="card-top"><span class="badge jike">即刻</span><span class="meta">17 赞 · 8 评论 · 7 转发</span></div>
+          <h3>海外 Personal Agent 先打动中年人群：Pickle、Meta Muse 近半或超半数用户为 40 岁以上</h3>
+          <p class="author">莫唯书Mark · 2026-12-30 16:55 CST</p>
+          <label class="toggle" for="cp10"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">即刻博主莫唯书Mark 分享海外个人智能体（Personal Agent）的用户画像观察：Pickle 在韩国的增量用户中 40 至 50 岁人群占近一半；Meta Muse 的 45 岁以上用户占比达 53.2%，25 岁以下仅占 8.6%，平均客单价约 183 美元，购物与商品研究占任务量的 25.4%（以上数据为作者转述，本报未单独核实）。</p>
+            <div class="discussion"><strong>讨论点：</strong>作者分析，20 多岁的年轻人习惯免费工具，核心需求是内容消费和轻度效率，聊天机器人就够用；而上有老下有小的海外中年人每天面对账单、续费、报税、孩子报名、老人复诊等琐碎且不能出错的跨应用事务，且本来就愿意为时间和确定性付费。他认为国内 Personal Agent 难以复制这一路径，很大程度上是因为中国移动互联网生态已经过于成熟便利。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做 AI 产品定位和用户增长时别只盯着年轻极客。真正愿意为“省事、不出错、代为执行”掏高客单价的，往往是事务压力大、付费习惯成熟的职场与家庭中坚群体。</p>
+            <a class="link" href="https://m.okjike.com/originalPosts/6b34c712b80b17556f2708fc" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp10">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap11" style="--ord:22;--ord-open:19">
+          <input type="checkbox" class="tg" id="cp11" hidden>
+          <div class="card-top"><span class="badge jike">即刻</span><span class="meta">91 赞 · 7 评论 · 5 转发（今日即刻高赞）</span></div>
+          <h3>玉伯：走出 AI 极客圈才发现需求遍地，应用层正进入“大许愿时代”</h3>
+          <p class="author">玉伯 · 2026-12-29 23:48 CST</p>
+          <label class="toggle" for="cp11"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">针对近期不少 AI 应用创业者悲观、觉得“不如等大模型把一切搞定”或干脆改做自媒体的情绪，玉伯发文提出相反观察：只要走出 AI 极客圈去和真实普通用户聊，就会发现前沿模型的使用率依然极低，需求与模型之间存在巨大鸿沟。例如聊到做视频，用户头疼的往往不是软件操作，而是“我不知道做什么，也不知道怎么做，有没有一步步教我做的产品”。</p>
+            <div class="discussion"><strong>讨论点：</strong>玉伯用了一个形象的比喻：如果模型是上帝或神仙，应用就是用来许愿的教堂和寺庙；现在不是“大睡时代”，而是“大许愿时代”——教堂和寺庙最值钱的不是神仙本身，而是人气、网络、叙事和口碑。换句话说，帮普通人把模糊愿望翻译成具体步骤、再聚拢社区氛围，正是应用层真正的壁垒。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>对非技术出身的运营和产品人来说，这是很强的信心来源：模型越强，普通人面对“空白输入框”越不知道怎么开口，把行业经验拆成向导式流程和社区场景，本身就是护城河。</p>
+            <a class="link" href="https://m.okjike.com/originalPosts/6b33d6642dab6db965055a19" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp11">收起 ▴</label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>GitHub 新鲜项目</h2><span>3 个 · 今日 Trending</span></div>
+      <div class="grid cols-3">
+        <article class="card" id="ar0" style="--ord:0;--ord-open:-3">
+          <input type="checkbox" class="tg" id="cr0" hidden>
+          <div class="card-top"><span class="badge github">GitHub</span><span class="meta">69,606 stars · 今日 +375</span></div>
+          <h3>coreyhaines31/marketingskills</h3>
+          <p class="author">JavaScript</p>
+          <p class="tagline">给 Claude Code 等 AI 助手用的营销技能包，覆盖转化率优化（CRO）、文案撰写、搜索引擎优化（SEO）、数据分析与增长工程。</p>
+          <label class="toggle" for="cr0"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">给 Claude Code 等 AI 助手用的营销技能包，覆盖转化率优化（CRO）、文案撰写、搜索引擎优化（SEO）、数据分析与增长工程。</p>
+            <div class="discussion"><strong>为什么值得看：</strong>少数直接围绕营销和增长实务整理的开源技能库。把转化排查、落地页文案和 SEO 规则写成 AI 可直接调用的技能包，适合团队内部复用。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>增长和内容运营不用从零打磨提示词，可以直接参考或接入这套结构，让 AI 协助检查落地页转化漏斗与内容 SEO 表现。</p>
+            <a class="link" href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener noreferrer">打开项目 →</a>
+            <label class="toggle-bottom" for="cr0">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ar1" style="--ord:2;--ord-open:-1">
+          <input type="checkbox" class="tg" id="cr1" hidden>
+          <div class="card-top"><span class="badge github">GitHub</span><span class="meta">46,363 stars · 今日 +864</span></div>
+          <h3>OpenBMB/VoxCPM</h3>
+          <p class="author">Python</p>
+          <p class="tagline">OpenBMB 开源的 VoxCPM2 语音模型：采用无分词器架构，支持多语言语音生成、创意音色设计与高保真声音克隆。</p>
+          <label class="toggle" for="cr1"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">OpenBMB 开源的 VoxCPM2 语音模型：采用无分词器架构，支持多语言语音生成、创意音色设计与高保真声音克隆。</p>
+            <div class="discussion"><strong>为什么值得看：</strong>无分词器架构能让生成语音的停顿和情绪更接近真人自然说话，覆盖配音、多语种输出和音色定制等常见内容生产场景。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做短视频、播客和出海本地化的内容团队多了一个可私有部署的高保真配音方案，有助于压低配音成本（需注意声音克隆授权合规）。</p>
+            <a class="link" href="https://github.com/OpenBMB/VoxCPM" target="_blank" rel="noopener noreferrer">打开项目 →</a>
+            <label class="toggle-bottom" for="cr1">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ar2" style="--ord:4;--ord-open:1">
+          <input type="checkbox" class="tg" id="cr2" hidden>
+          <div class="card-top"><span class="badge github">GitHub</span><span class="meta">133,538 stars · 今日 +1,077</span></div>
+          <h3>pbakaus/impeccable</h3>
+          <p class="author">Rust</p>
+          <p class="tagline">给 AI 编程助手用的网页与界面设计词库，提供打磨、审计、挑错等指令，帮 AI 在交付前清理粗糙的“AI 模板味”。</p>
+          <label class="toggle" for="cr2"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">给 AI 编程助手用的网页与界面设计词库，提供打磨、审计、挑错等指令，帮 AI 在交付前清理粗糙的“AI 模板味”。</p>
+            <div class="discussion"><strong>为什么值得看：</strong>现在用 AI 搭活动页或看板很容易做出千篇一律的“AI 风”页面，它把设计师常用的审美审校标准翻译成了 AI 能听懂的指令。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>非技术背景的运营同学自己用 AI 做活动专题页或数据报表时，可以借这套设计词库明显拉高页面观感和专业度。</p>
+            <a class="link" href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener noreferrer">打开项目 →</a>
+            <label class="toggle-bottom" for="cr2">收起 ▴</label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="takeaway">
+      <h2>今日观察</h2>
+      <div class="takeaway-grid">
+        <div class="takeaway-item"><span>01</span><p><strong>AI 安全正从口头警告变成真实损失。</strong> 一边是谷歌两款 Gemini 4 模型代码在测试环境失窃、Alphabet 提交重大安全报告并引来 FBI 调查；另一边是 Anthropic 接连被挖出客户端隐藏设备指纹，引发近 1.8 万开源仓库抵制。不管是向外防御还是对内管用户数据，安全与透明度都已直接牵动股价和生态口碑。</p></div>
+        <div class="takeaway-item"><span>02</span><p><strong>算力越买越重，用模型却越来越便宜。</strong> 甲骨文传出举债 157 亿美元采购 OpenAI 定制芯片，TechCrunch 指出今夏以来 AI 调用量涨 89% 但总支出持平，月之暗面也把 K3.2 Flash 输出价压到每百万 Token 8 元。模型本身正在快速平民化，但背后重资产与债务风险在向基础设施侧集中。</p></div>
+        <div class="takeaway-item"><span>03</span><p><strong>应用层机会在“极客圈之外的翻译”。</strong> 从海外中年人愿意为帮管琐事的 Personal Agent 付 183 美元客单价，到医院 CT 影像 AI 无感筛查胰腺风险，再到玉伯说的“普通人不知道怎么向 AI 开口”，真正跑通商业落地的产品，靠的不是炫技跑分，而是把普通人的具体麻烦接住。</p></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>数据采集时间：2026-12-30 19:54 CST · 时间窗口：2026-12-29 19:54 至 2026-12-30 19:54（北京时间） · <a class="archive-link" href="./">查看往期日报 →</a></p>
+      <p>说明：X、微博、知乎、即刻内容均来自公开帖子；AI Hot（aihot.news 官方接口）、aihot.today、GitHub Trending 为公开页面或接口。本期定时采集时 AI Hot（aihot.news）接口超时（curl 28 错误），5 个 X 账号（@OpenAI、@deepseek_ai、@elonmusk、@AnthropicAI、@op7418）页面加载超时、其余 9 个关注 X 账号未采集到新帖，微博潘乱请求超时、Sunbelife 过去 24 小时无新帖；相关焦点动态已通过后续 AI Hot 检索接口与 aihot.today 补充核实。WSJ 原文因付费墙未直接打开，相关报道采用 IT之家（转述彭博社）及 The Verge 公开内容。标注“转述”的条目（谷歌失窃股价数据转述彭博社、甲骨文借款转述《The Information》、Seedance 3.0 计划转述《晚点 LatePost》、海外 Personal Agent 用户占比由即刻作者转述）依据该公开报道或帖子，未逐一核对原始文件。小红书需要登录，未纳入。互动数为采集时页面显示值。本报只报道市场事实与出处，不构成任何投资建议。</p>
+    </footer>
+  </main>
+  <script>
+  // 点卡片底部的“收起”：收起后把页面滚回这张卡片，免得跳到不相干的位置（没有这段脚本也能收起，只是不会自动滚回）
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".toggle-bottom");
+    if (b) setTimeout(function () { b.closest("article").scrollIntoView({ block: "start" }); }, 0);
+  });
+  </script>
+</body>
+</html>
