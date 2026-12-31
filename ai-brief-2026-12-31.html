@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 早报 · 2026-12-31</title>
+  <style>
+:root {
+--ink: #171717; --muted: #6b7280; --paper: #f5f2ea; --card: #fff;
+--line: #e7e2d8; --jike: #f5c542; --zhihu: #1772f6; --x: #111;
+--weibo: #ff8200; --green: #0f766e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; line-height: 1.7; }
+a { color: inherit; }
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 18px 56px; }
+.hero { position: relative; overflow: hidden; background: #111827; color: #fff; border-radius: 28px; padding: 42px; box-shadow: 0 20px 50px rgba(17,24,39,.16); }
+.hero::after { content: ""; position: absolute; width: 360px; height: 360px; right: -90px; top: -150px; background: radial-gradient(circle, rgba(245,197,66,.58), rgba(245,197,66,0) 68%); }
+.eyebrow { position: relative; z-index: 1; color: #f5c542; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; }
+.hero h1 { position: relative; z-index: 1; margin: 12px 0 4px; font-size: clamp(38px, 7vw, 72px); line-height: 1.05; letter-spacing: -.04em; }
+.date { position: relative; z-index: 1; margin: 0 0 18px; color: #d1d5db; font-size: 15px; }
+.date .archive-link { color: #f5c542; text-decoration: none; font-weight: 600; }
+.date .archive-link:hover, footer .archive-link:hover { text-decoration: underline; }
+footer .archive-link { color: var(--green); text-decoration: none; font-weight: 600; }
+.lead { position: relative; z-index: 1; max-width: 760px; margin: 0; color: #f3f4f6; font-size: 17px; }
+.hero-tags { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.hero-tags span { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); padding: 5px 11px; border-radius: 999px; font-size: 13px; }
+section { margin-top: 34px; }
+h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.section-head span { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.section-head h2 { white-space: nowrap; flex-shrink: 0; }
+.summary { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px 26px; box-shadow: 0 8px 26px rgba(23,23,23,.05); }
+.summary h2 { margin-bottom: 12px; }
+.summary ol { margin: 0; padding-left: 22px; }
+.summary li { margin: 8px 0; }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: start; }
+.grid.cols-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.grid.six { grid-template-columns: repeat(6,minmax(0,1fr)); }
+.grid.six > .card { grid-column: span 3; }
+.grid.six > .card.third { grid-column: span 2; }
+.card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: 0 8px 24px rgba(23,23,23,.045); }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800; color: #111; background: #e5e7eb; white-space: nowrap; }
+.badge.jike { background: var(--jike); }
+.badge.zhihu { background: var(--zhihu); color: #fff; }
+.badge.x { background: var(--x); color: #fff; }
+.badge.weibo { background: var(--weibo); color: #fff; }
+.badge.github { background: #24292f; color: #fff; }
+.badge.aihot { background: #ef4444; color: #fff; }
+.badge.media { background: #6d28d9; color: #fff; }
+.meta { color: var(--muted); font-size: 12px; text-align: right; }
+.card h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.4; letter-spacing: -.015em; }
+.author { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+.summary-text { margin: 0 0 14px; color: #333; }
+.discussion { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); color: #444; font-size: 14px; }
+.discussion strong { color: var(--green); }
+.toggle, .toggle-bottom, .tagline { display: none; }
+.more { display: flex; flex-direction: column; }
+.impact { margin: 12px 0 0; padding: 10px 12px; background: #f0fdf4; border-radius: 12px; color: #14532d; font-size: 14px; }
+.impact strong { color: #15803d; }
+.link { display: inline-block; margin-top: 14px; color: #0f766e; font-weight: 700; text-decoration: none; font-size: 14px; }
+.link:hover { text-decoration: underline; }
+.takeaway { background: #0f766e; color: #fff; border-radius: 24px; padding: 26px; }
+.takeaway h2 { color: #fff; }
+.takeaway-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 18px; }
+.takeaway-item { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 16px; }
+.takeaway-item span { display: block; color: #a7f3d0; font-size: 12px; font-weight: 800; letter-spacing: .12em; margin-bottom: 8px; }
+.takeaway-item p { margin: 0; color: #ecfdf5; font-size: 14px; }
+footer { margin-top: 28px; color: var(--muted); font-size: 12px; text-align: center; }
+@media (max-width: 760px) {
+.page { padding: 12px 10px 36px; }
+.hero { padding: 20px 16px; border-radius: 20px; }
+.hero h1 { margin: 8px 0 4px; font-size: 32px; }
+.date { margin: 0 0 10px; font-size: 13.5px; }
+.lead { font-size: 14px; line-height: 1.55; }
+.hero-tags { gap: 5px; margin-top: 12px; }
+.hero-tags span { padding: 3px 8px; font-size: 11.5px; line-height: 1.35; }
+section { margin-top: 18px; }
+.summary { padding: 14px 12px; border-radius: 18px; }
+.summary h2 { font-size: 18px; margin-bottom: 6px; }
+.summary ol { padding-left: 16px; }
+.summary li { margin: 5px 0; font-size: 13.5px; line-height: 1.55; }
+.section-head { flex-direction: column; align-items: flex-start; gap: 1px; margin-bottom: 8px; }
+.section-head h2 { font-size: 18px; }
+.section-head span { white-space: normal; font-size: 11.5px; line-height: 1.4; }
+.takeaway-grid { grid-template-columns: 1fr; }
+/* 兜底：不支持 :has() 的旧浏览器，保持单列完整卡片 */
+.grid, .grid.cols-3, .grid.six { grid-template-columns: 1fr; }
+.grid.six > .card, .grid.six > .card.third { grid-column: auto; }
+.card { padding: 13px 12px; }
+}
+@supports selector(:has(*)) {
+@media screen and (max-width: 760px) {
+/* 手机：两列“标题卡”，点一下在原位展开成整行看全文 */
+html { overflow-anchor: none; }
+.grid, .grid.cols-3, .grid.six { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; grid-auto-flow: dense; align-items: stretch; }
+.grid > .card { order: var(--ord); }
+.grid > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.card { position: relative; padding: 10px 10px 8px; border-radius: 13px; scroll-margin-top: 10px; }
+.card-top { margin-bottom: 5px; gap: 6px; }
+.badge { padding: 2px 7px; font-size: 10.5px; line-height: 1.35; }
+.meta { font-size: 11px; line-height: 1.35; }
+.card .meta, .card .author, .card .more { display: none; }
+.card h3 { margin: 0; font-size: 13.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.card .tagline { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 4px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+.tg:checked ~ .tagline { display: none; }
+.toggle { display: block; margin-top: auto; padding-top: 5px; color: var(--green); font-size: 11px; font-weight: 700; cursor: pointer; }
+.toggle::before { content: ""; position: absolute; inset: 0; }
+.toggle .t-close { display: none; }
+.tg:checked ~ .more { display: flex; }
+.tg:checked ~ .card-top .meta, .tg:checked ~ .author { display: block; }
+.tg:checked ~ h3 { margin: 0 0 4px; font-size: 16px; line-height: 1.4; }
+.tg:checked ~ .author { margin: 0 0 8px; font-size: 12px; }
+.tg:checked ~ .toggle { margin-top: 0; padding: 6px 0 8px; font-size: 12px; }
+.tg:checked ~ .toggle::before { display: none; }
+.tg:checked ~ .toggle .t-open { display: none; }
+.tg:checked ~ .toggle .t-close { display: inline; }
+.tg:checked ~ .more .summary-text { margin: 0 0 10px; font-size: 13.5px; line-height: 1.55; }
+.tg:checked ~ .more .discussion { margin-top: 10px; padding-top: 10px; font-size: 13px; line-height: 1.55; }
+.tg:checked ~ .more .impact { margin-top: 10px; padding: 8px 10px; border-radius: 10px; font-size: 13px; line-height: 1.55; }
+.tg:checked ~ .more .link { margin-top: 10px; font-size: 13px; }
+.tg:checked ~ .more .toggle-bottom { display: block; margin-top: 12px; padding: 10px 0 4px; border-top: 1px dashed var(--line); color: var(--green); font-size: 12.5px; font-weight: 700; text-align: center; cursor: pointer; }
+.grid > .card:has(.tg:checked) { grid-column: 1 / -1; padding: 13px 12px; order: var(--ord-open); }
+}
+}
+
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">DAILY AI BRIEF · 正式版</div>
+      <h1>AI 早报</h1>
+      <p class="date">2026 年 12 月 31 日 · 周四 · <a class="archive-link" href="./">往期日报 →</a></p>
+      <p class="lead">给不懂技术、但想跟上 AI 的人：今天大家主要在聊什么，以及这些变化为什么值得关心。</p>
+      <div class="hero-tags"><span>算力云危机</span><span>模型蒸馏纠纷</span><span>隐私集体诉讼</span><span>语音模型闭源</span><span>AI 用电警报</span></div>
+    </header>
+
+    <section class="summary">
+      <h2>今天先看这 3 件事</h2>
+      <ol>
+        <li><strong>英伟达云盟友现危机，金主或变对手。</strong> The Verge 称 CoreWeave、Nscale 等面临融资收紧与债务压力，英伟达拟改为直接出租芯片，合作关系生变。</li>
+        <li><strong>Grok 被曝用 Claude 训练，牵出 30 亿月单。</strong> 《纽约时报》称 SpaceX 曾收集 Claude 回答训练 Grok，遭封禁后关停项目；外媒指 Anthropic 预计每月向 SpaceX 付 30 亿美元买算力。</li>
+        <li><strong>阿里千问新语音模型转闭源，Claude 遭隐私起诉。</strong> Qwen-Audio-4 登顶多项语音榜但与图像 3.5 均不再默认开源；Anthropic 因桌面端设备检测在加州被提起隐私集体诉讼。</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>平台热帖</h2><span>12 条 · 英文媒体 2 · 知乎 2 · AI Hot 3 · 即刻 3 · 微博 2</span></div>
+      <div class="grid">
+        <article class="card" id="ap0" style="--ord:0;--ord-open:-3">
+          <input type="checkbox" class="tg" id="cp0" hidden>
+          <div class="card-top"><span class="badge media">英文媒体</span><span class="meta">The Verge 深度报道 · AI Hot 评分 63</span></div>
+          <h3>英伟达“算力云朋友圈”承压：CoreWeave、Nscale 等面临融资收紧与“金主变对手”</h3>
+          <p class="author">The Verge（Elizabeth Lopatto） · 2026-12-30 21:00 CST</p>
+          <label class="toggle" for="cp0"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">The Verge 报道指出，靠买英伟达芯片再对外出租算力的新兴云公司（neocloud）将在 2027 年面临动荡。据 Pitchbook 数据，英伟达曾投资 CoreWeave、Crusoe、Lambda、Nebius、Nscale 等多家同类公司；以 CoreWeave 为例，英伟达既是股东又是其 IPO 时的第四大客户，曾出手托底其上市，CoreWeave 则买下英伟达芯片后再反租给英伟达。但因另一家新兴云公司 Megaspeed 被曝涉嫌芯片转运合规争议，英伟达向美国国会表示未来拟改为直接向客户出租芯片而非出售，这使英伟达可能转而成为它们的直接竞争对手。另据 AI Hot 摘要，随着合规审查加强、融资收紧与利率上升，这类公司正面临债务压力，Nscale 与 Anthropic 的合作也可能因融资延迟受影响。</p>
+            <div class="discussion"><strong>讨论点：</strong>The Verge 援引哥伦比亚大学商学院教授 Mattan Griffel 评论称，许多新兴云公司“唯一的供应商同时也是股东和资金方，现在大家正开始互相抢地盘”。英伟达此前扶持这批公司，是为了制衡微软、谷歌、亚马逊、Meta 等云巨头压价，但当芯片流向监管收紧、上游亲自下场直租时，中间层算力二房东的商业模式就变得非常脆弱。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>算力租赁市场如果进入洗牌期，中小 AI 应用团队挑云厂商时不能只看单价，还要看对方的融资和芯片来源稳不稳；大厂生态里的“站队和兜底”随时可能随着合规风向变化（本报推测）。</p>
+            <a class="link" href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing" target="_blank" rel="noopener noreferrer">阅读报道 →</a>
+            <label class="toggle-bottom" for="cp0">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap1" style="--ord:2;--ord-open:-1">
+          <input type="checkbox" class="tg" id="cp1" hidden>
+          <div class="card-top"><span class="badge zhihu">知乎</span><span class="meta">知乎热榜第 4 · 426 万热度 · AI Hot 评分 79</span></div>
+          <h3>《纽约时报》曝 SpaceX 用 Claude 训练 Grok 超一年，马斯克痛批报道并称已签长期协议</h3>
+          <p class="author">知乎热榜问题（综合 The Decoder、极客公园） · 采集时在榜</p>
+          <label class="toggle" for="cp1"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">据《纽约时报》12 月 30 日报道（援引十余名现职及前 SpaceX 员工和内部备忘录），SpaceX 团队在一年多时间里对比 Grok 与 Claude 回答，并将部分 Claude 回复直接用于训练 Grok（即“蒸馏”：用一个模型的输出训练另一个模型），原计划收集 100 万条编程步骤样本、预计消耗 5,000 亿 Token，最终在收集约 10 万条后停止。Anthropic 封禁访问后，部分员工改用个人账号及 Blackbox AI 等第三方服务；11 月 Anthropic 高层交涉后，SpaceX 关停了涉及数百人的训练项目，相关人员被永久禁访。马斯克在 X 痛批《纽约时报》是“地球上有史以来最垃圾的报纸”，称 Grok 用约 130 万亿 Token 训练，少量编程样本无关紧要，并称因工程数据归属分歧主动停用后又很快恢复，特斯拉上周已与 Anthropic 签署长期使用协议。The Decoder 指出，冲突未公开决裂的一个可能原因是 Anthropic 预计每月向 SpaceX 支付 30 亿美元购买算力。</p>
+            <div class="discussion"><strong>讨论点：</strong>一边在条款里严禁对手用自己模型做训练，一边每月砸 30 亿美元向对方采购数据中心算力，这是当前大模型巨头关系的真实写照。The Decoder 还提到，随着 Claude 与 GPT-6 Astra 加强推理过程防提取（Anthropic 称已拦截 90%–99% 的推理提取尝试并封禁数万账号），更多开发者转向测试谷歌的模型。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做企业 AI 采购和数据合规的团队要留意：AI 工具供应商与企业客户之间关于“处理过的业务数据归谁、能不能被用于训练或审计”的条款摩擦会越来越多，签合同时需要提前看清数据权限。</p>
+            <a class="link" href="https://www.zhihu.com/question/2121886807457522000" target="_blank" rel="noopener noreferrer">查看问题 →</a>
+            <label class="toggle-bottom" for="cp1">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap2" style="--ord:4;--ord-open:1">
+          <input type="checkbox" class="tg" id="cp2" hidden>
+          <div class="card-top"><span class="badge aihot">AI Hot</span><span class="meta">IT之家 · 投行研报</span></div>
+          <h3>花旗发布 2027 网络安全研报：防御成本成企业“AI 税”，板块 ETF 年内涨 107%</h3>
+          <p class="author">IT之家（援引花旗研报，经 AI Hot 收录） · 2026-12-31 14:18 CST</p>
+          <label class="toggle" for="cp2"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">花旗分析师 Fatima Boolani 团队 12 月 30 日发布 2027 年网络安全行业七大预测，核心判断是 AI 在降低攻击门槛的同时大幅抬高防御成本，安全支出正成为企业无法回避的“AI 税”，未来几年安全预算将阶梯式增长。报告预计企业会严格管控自研及第三方 AI 智能体权限，智能体身份、运行时控制与审计追踪将从试点预算转入核心预算（点名 Palo Alto Networks、Okta、IBM、Cloudflare 等受益）。资本市场上，追踪该板块的 BUG ETF 年内累计上涨 107%（4 月曾一度下跌 13%），行业估值倍数已接近历史高位；花旗同时提示，前沿 AI 公司创新过快也可能压制板块情绪。</p>
+            <div class="discussion"><strong>讨论点：</strong>国内公司也在同步拿出实践案例。极客公园 12 月 31 日早报提到，MiniMax 12 月 30 日晚发布企业级网络安全方案并披露内部对抗测试：第一阶段自动化攻击曾多次突破内网防线，迫使团队重构防御并建立 7×24 小时自动自检机制。AI 攻防已经从概念变成刚性成本。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>对运营和产品团队来说，以后每上线一个能调后台、读写用户数据的 AI 智能体，都要把权限审计和异常监控算进成本；单纯省人工却没防住越权，一旦出事代价更大。</p>
+            <a class="link" href="https://www.ithome.com/1/050/241.htm" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+            <label class="toggle-bottom" for="cp2">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap3" style="--ord:6;--ord-open:3">
+          <input type="checkbox" class="tg" id="cp3" hidden>
+          <div class="card-top"><span class="badge aihot">AI Hot</span><span class="meta">AI Hot 评分 77 · 热点榜第 10</span></div>
+          <h3>阿里发布 Qwen-Audio-4 语音模型并在多榜登顶，但与图像 3.5 一样不再默认开源</h3>
+          <p class="author">通义实验室 / Latent Space（经 AI Hot 收录） · 2026-12-31 11:12 CST</p>
+          <label class="toggle" for="cp3"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">通义实验室 12 月 31 日发布 Qwen-Audio-4 系列三款专项模型：全双工实时语音模型 Live（可边听边说）、支持 138 种语言的语音合成（TTS）和支持 153 种语言的语音识别（ASR）。据极客公园援引《证券时报》报道，该系列部分后训练在阿里自研平头哥真武 AI 芯片上完成。第三方评测机构 Artificial Analysis 公布，Qwen-Audio-4-ASR 以 1.58% 词错误率在非流式榜排第一（略胜 Seed ASR 2.5 的 1.59%），阿里云北京地域定价每千分钟 1.68 美元（低于 Seed ASR 2.5 的 2.00 美元）；TTS 在两个英语榜均列第一。但外媒 Latent Space 指出，继 12 月 30 日的图像模型 Qwen-Image-3.5 后，Qwen-Audio-4 也默认不再开放权重，改走闭源 API 路线。</p>
+            <div class="discussion"><strong>讨论点：</strong>千问在多模态榜单上的成绩单很亮眼，但连续两款主力多模态新品都不再默认开源，意味着国产大厂正在更明确地把顶尖能力留给自家云服务变现。想做本地私有化部署的团队，接下来选择开源替代品的范围会变窄。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做语音客服、播客、外语内容或 AI 陪伴产品的人，可以直接用新版 API 测效果与成本（千分钟转写约 1.68 美元）；但如果业务强制要求私有部署，需要提前备好开源方案。</p>
+            <a class="link" href="https://mp.weixin.qq.com/s/4ZkaFTSIvdC6BwATQPYWgA" target="_blank" rel="noopener noreferrer">查看官方发布 →</a>
+            <label class="toggle-bottom" for="cp3">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap4" style="--ord:8;--ord-open:5">
+          <input type="checkbox" class="tg" id="cp4" hidden>
+          <div class="card-top"><span class="badge media">英文媒体</span><span class="meta">加州联邦法院诉讼 · AI Hot 评分 57</span></div>
+          <h3>Anthropic 隐私风波升级：Claude Desktop 遭集体诉讼，Opus 5.6 收紧零数据保留</h3>
+          <p class="author">Hall Attorneys 诉讼公告 / Latent Space · 2026-12-30（诉讼提交日）</p>
+          <label class="toggle" for="cp4"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">12 月 30 日，原告 Boswell 向美国加州北区联邦法院对 Anthropic 提起长达 56 页的隐私集体诉讼（案号 3:26-cv-17205），指控其未经用户同意通过 Claude Desktop 的 Umber Finch 程序检测用户电脑（诉状仅为指控，法院尚未裁定）。此外，Latent Space 12 月 31 日梳理开发者对近期 macOS 客户端（20.3155.2 等版本）的逆向分析称，继移除 Umber Finch 后，客户端内仍存在第三方风控工具 Sift（被指采集 77–78 项设备与浏览器参数）及疑似自研采集器 Glistening Summit；另据开发者反映，Claude Opus 5.6 撤销了此前的广泛“零数据保留（ZDR）”承诺，需单独申请豁免或接受 30 天日志留存，导致 Palantir 等平台暂未接入 Opus 5.6。</p>
+            <div class="discussion"><strong>讨论点：</strong>技术社区对此反应强烈，前几天刚因“反欺诈检测”引发讨论，如今集体诉讼加上数据留存政策收紧，让企业客户和研究者开始重新评估绑定单一闭源厂商的风险。OpenAI 则趁势向企业客户推销连自家员工都无法查看的加密“私有推理”方案。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>如果公司在业务里接入了海外大模型处理敏感合同或用户资料，近期要重点核查最新版本的“零数据保留”条款是否还生效，别默认老协议一直有效（本报推测）。</p>
+            <a class="link" href="https://www.hallattorneys.com/dockets/anthropic" target="_blank" rel="noopener noreferrer">查看诉讼公告 →</a>
+            <label class="toggle-bottom" for="cp4">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap5" style="--ord:10;--ord-open:7">
+          <input type="checkbox" class="tg" id="cp5" hidden>
+          <div class="card-top"><span class="badge zhihu">知乎</span><span class="meta">知乎热榜第 11 · 95 万热度 · 6 个信源跟进</span></div>
+          <h3>谷歌向 SEC 报备 Gemini 4 代码被盗案，HF 1TB“泄露权重”实为随机数恶作剧</h3>
+          <p class="author">知乎热榜问题（综合 Latent Space、极客公园） · 采集时在榜</p>
+          <label class="toggle" for="cp5"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">谷歌 12 月 29 日披露其独立云端测试环境在圣诞假期期间遭黑客利用员工登录凭证漏洞入侵，Gemini 4 Hydrogen 和 Carbon 部分版本代码副本被盗，未发现模型被篡改或客户及训练数据外泄，FBI 已介入调查。Latent Space 12 月 30 日补充称，Alphabet 已向美国证监会（SEC）提交 8-K 文件认定该事件具重大性。最新进展是，Hugging Face 上随后出现名为“Futago-4-Carbon”、超 1TB 的仓库暗示已拿到模型权重，但多名网友实测发现，仅用 NumPy 随机数生成器并将随机种子设为“42”，就能完全复现其中 18 个分片约 59.47 GiB 数据且文件哈希完全一致，证实只是恶作剧。</p>
+            <div class="discussion"><strong>讨论点：</strong>虽然“1TB 权重泄露”被证实是假消息，但谷歌亲自发公告、FBI 查案以及母公司向 SEC 报备“重大事件”，说明针对头部 AI 实验室源码和未发布模型的网络窃密已经成为常态。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>看到网上传出“某某顶级大模型权重已泄露”先别急着跟风转发或下载来路不明的大文件，等开源社区验证完再看，避免踩到恶作剧甚至恶意文件的坑。</p>
+            <a class="link" href="https://www.zhihu.com/question/2121637234361364500" target="_blank" rel="noopener noreferrer">查看问题 →</a>
+            <label class="toggle-bottom" for="cp5">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap6" style="--ord:12;--ord-open:9">
+          <input type="checkbox" class="tg" id="cp6" hidden>
+          <div class="card-top"><span class="badge aihot">AI Hot</span><span class="meta">AI Hot 评分 69 · IT之家</span></div>
+          <h3>AI 数据中心用电激增：美国本月紧急叫停 6 座燃煤电厂退役，PJM 预警 2027 年或限电</h3>
+          <p class="author">IT之家（援引 The Next Web，经 AI Hot 收录） · 2026-12-31 10:57 CST</p>
+          <label class="toggle" for="cp6"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">美国能源部近日动用 1935 年法律赋予的紧急权力，要求明尼苏达州谢尔科燃煤电厂一台原定当地时间 12 月 31 日永久退役的机组继续待命至明年 3 月 31 日，原因之一是 AI 数据中心扩张导致用电需求激增。本月美国已有 5 个州共 6 座燃煤电厂收到类似最长 90 天的紧急待命命令；其中印第安纳州沙弗电厂业主已签下约 4GW（吉瓦）的数据中心供电协议，客户包括亚马逊、谷歌和微软。谷歌趋势显示当地时间 30 日美国民众搜索“电网紧急状态”超 20 万次，美国最大电网运营商 PJM 警告部分地区最早 2027 年夏季或需有计划限电。</p>
+            <div class="discussion"><strong>讨论点：</strong>芯片之外，电力正成为 AI 扩张最硬的物理瓶颈。为了应对电力缺口与舆论压力，OpenAI 已承诺新建数据中心在电网吃紧时主动减少用电，谷歌则出资建设虚拟电厂整合分散电力资源。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>关注美股和 AI 基础设施的人可以把目光从单纯的芯片厂往电力、电网和储能延伸；算力和电价绑定越来越紧，后续推理和云服务的成本波动也可能受能源影响（本报推测）。</p>
+            <a class="link" href="https://www.ithome.com/1/050/154.htm" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+            <label class="toggle-bottom" for="cp6">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap7" style="--ord:14;--ord-open:11">
+          <input type="checkbox" class="tg" id="cp7" hidden>
+          <div class="card-top"><span class="badge jike">即刻</span><span class="meta">102 赞 · 15 评论</span></div>
+          <h3>阑夕质疑国产大模型“全用国产卡训练”账对不上：像 20 万瓶拉菲卖出 200 万瓶</h3>
+          <p class="author">阑夕 · 2026-12-31 09:23 CST</p>
+          <label class="toggle" for="cp7"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">博主阑夕发帖指出，如今几乎所有国内大模型公司都在“保护性表态”称使用国产卡训练，但稍微算一下国产算力卡的实际产能，就会发现账根本对不上，“越来越像总共就酿了 20 多万瓶的 82 年拉菲能在中国卖出 200 万瓶了”。</p>
+            <div class="discussion"><strong>讨论点：</strong>对照这两天的公开消息很有意思：昨天（12 月 30 日）中国电信刚开源使用 8,192 张昇腾 910C 训练的 2,850 亿参数模型 Xing4.1-Flash，今天阿里发布的 Qwen-Audio-4 也称部分后训练在平头哥真武芯片完成。“用国产卡”正在成为合规与公关上的安全表态，但实际承担主力预训练的算力结构究竟如何，行业内外心里都有一杆秤。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>看国内 AI 厂商宣传时，区分哪些是“关键后训练/推理已成功适配国产卡”，哪些是“宣传口径”，做项目选型和合作评估时更看重实测吞吐与稳定性。</p>
+            <a class="link" href="https://m.okjike.com/originalPosts/6b35ae89377d3c8ff9e2b1ad" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp7">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap8" style="--ord:16;--ord-open:13">
+          <input type="checkbox" class="tg" id="cp8" hidden>
+          <div class="card-top"><span class="badge weibo">微博</span><span class="meta">237 转发 · 13 评论 · 276 赞</span></div>
+          <h3>宝玉xp 推荐开源“书籍翻译 Skill”：AI 并行翻完整本，连漫画气泡都能原地贴译文</h3>
+          <p class="author">宝玉xp · 2026-12-30 16:40 CST</p>
+          <label class="toggle" for="cp8"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">宝玉xp 推荐由开发者 Rainman 开源的书籍翻译 Skill，支持 EPUB、MOBI、PDF、DOCX 和 Markdown 格式。它先将全书拆成几十上百个小文本块并抽样整理全书共享术语表，再派多个 AI 并行翻译，逐块核对后打包成逐段对照的双语离线网页、电子书或 Word/PDF；处理漫画时则先用工具识别气泡文字坐标，再用多模态模型翻译后用网页排版直接原地覆盖译文。</p>
+            <div class="discussion"><strong>讨论点：</strong>这条转发数（237）接近点赞（276），属于典型的“实用工具收藏帖”。相比直接把长文本丢进聊天框让 AI 硬翻、很容易前后人名术语不统一，这套先把术语表和上下文切块管起来的工程思路，大大降低了长内容翻车的概率。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做海外内容搬运、行业资料编译或图文排版运营的人可以直接借鉴这个思路：先抽统一术语表和风格要求，再分段并行处理、最后校验拼装，哪怕不写代码也能显著提效。</p>
+            <a class="link" href="https://m.weibo.cn/status/5381864907085317" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp8">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap9" style="--ord:18;--ord-open:15">
+          <input type="checkbox" class="tg" id="cp9" hidden>
+          <div class="card-top"><span class="badge weibo">微博</span><span class="meta">31 转发 · 6 评论 · 57 赞（前序相关微博 191 转发 · 226 赞）</span></div>
+          <h3>AI 写出几百字节代码赢过神经网络？宝玉xp 拆解底层逻辑：真正干活的是“找假设”</h3>
+          <p class="author">宝玉xp · 2026-12-31 12:56 CST</p>
+          <label class="toggle" for="cp9"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">宝玉xp 12 月 30 日介绍翁家翌提出的“启发式学习”（用 GPT 6.3 Astra 在仿真环境反复试错，写出仅 365 字节的机器手转笔 Python 程序，运行时只耗 CPU 不耗 GPU），31 日又转述徐宥的分析指出：几百字节短代码靠的是写死极窄的先验假设（“归纳偏置”，即事先猜准问题规律），一旦超出假设就会失效；真正承担通用智能的仍是“外层”负责试错改代码的编程智能体，而不是固化下来的小脚本本身。</p>
+            <div class="discussion"><strong>讨论点：</strong>宝玉xp 还补充了一条很落地的工作法：日常用 Agent 干活，没必要每次都让大模型从头看屏幕跑一遍（比如用浏览器视觉操作做测试又慢又贵），只要是有确定规则的重复任务，先让 AI 把流程写成固定脚本，之后按脚本跑又快又省钱。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做日常运营自动化时，可以用“AI 探索+脚本固化”的组合：第一遍让大模型帮你理清步骤、写出固定规则，跑通之后尽量固化成常规模板或脚本，能省下大量 Token 费用和等待时间。</p>
+            <a class="link" href="https://m.weibo.cn/status/5382170966494748" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp9">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap10" style="--ord:20;--ord-open:17">
+          <input type="checkbox" class="tg" id="cp10" hidden>
+          <div class="card-top"><span class="badge jike">即刻</span><span class="meta">55 赞 · 7 评论 · 6 转发</span></div>
+          <h3>即刻热议“2026 年度 AI 十大伪需求”：花 3 小时调工作流，只为省 5 分钟活</h3>
+          <p class="author">莫唯书Mark · 2026-12-30 21:29 CST</p>
+          <label class="toggle" for="cp10"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">博主莫唯书Mark 盘点了过去一年流传甚广的“十大 AI 伪需求”，戳中不少从业者痛点：包括“AI 个人知识库（存了 3,000 篇永不看的文章让 AI 读）”“AI 自动化办公（花 3 小时调工作流自动干 5 分钟的活）”“AI Agent 团队（CEO、CTO、产品经理一应俱全唯独没有客户）”“AI 简历优化（用 AI 写简历应付 AI 筛简历和 AI 面试）”和“AI 私人助理（每天最重要任务是提醒订阅到期）”等。</p>
+            <div class="discussion"><strong>讨论点：</strong>这条引发不少共鸣，和行业里“很多企业级 Agent 上线后没人真用”的现状互相印证。大量 AI 工具把“配置流程的爽感”当成了真实生产力，用户花很多时间折腾工具，却没有真正省出业务时间或带来新增收入。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>设计 AI 运营玩法或给自己搭提效工具时，可以先算一笔账：配置和维护它花的时间，能不能在一个月内靠省下来的工时赚回来？做不到就大概率是伪需求。</p>
+            <a class="link" href="https://m.okjike.com/originalPosts/6b35072bc29b97a463855a49" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp10">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ap11" style="--ord:22;--ord-open:19">
+          <input type="checkbox" class="tg" id="cp11" hidden>
+          <div class="card-top"><span class="badge jike">即刻</span><span class="meta">92 赞 · 12 评论 · 12 转发</span></div>
+          <h3>语音输入和 LLM 时代，“写能带来思考”的旧规律正在被重写</h3>
+          <p class="author">kyth · 2026-12-31 01:42 CST</p>
+          <label class="toggle" for="cp11"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">即刻用户 kyth 发文反思 Paul Graham 的经典观点“写能带来思考、而且是最能促进思考的事”：过去很多思路是在逐字敲键盘写作中自然生发的，但先是语音输入改变了表达习惯，如今大模型（LLM，即大语言模型）出现后，连“写”这个动作本身的定义都在被彻底改写。</p>
+            <div class="discussion"><strong>讨论点：</strong>在 AI 一键出稿、语音转写加自动润色成为常态的今天，内容人越来越容易跳过“自己组织逻辑”的那一步。保留一定比例由自己从零梳理观点的过程，正在变成维持独立判断力的少数方法之一。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>平时习惯用语音口述或让 AI 直接起草方案、复盘的运营同学，遇到关键策略或重要汇报时，不妨还是自己亲手列一遍提纲——有些漏洞和好点子，只有在自己动手理顺文字时才会冒出来。</p>
+            <a class="link" href="https://m.okjike.com/originalPosts/6b35427d377d3c8ff9d6df7c" target="_blank" rel="noopener noreferrer">查看原帖 →</a>
+            <label class="toggle-bottom" for="cp11">收起 ▴</label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>GitHub 新鲜项目</h2><span>3 个 · 今日 Trending</span></div>
+      <div class="grid cols-3">
+        <article class="card" id="ar0" style="--ord:0;--ord-open:-3">
+          <input type="checkbox" class="tg" id="cr0" hidden>
+          <div class="card-top"><span class="badge github">GitHub</span><span class="meta">33,273 stars · 今日 +2,574</span></div>
+          <h3>cursor/plugins</h3>
+          <p class="author">TypeScript</p>
+          <p class="tagline">AI 编程工具 Cursor 开源的插件规范与官方插件集合（插件：给主软件即插即用的扩展功能包）。</p>
+          <label class="toggle" for="cr0"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">AI 编程工具 Cursor 开源的插件规范与官方插件集合（插件：给主软件即插即用的扩展功能包）。</p>
+            <div class="discussion"><strong>为什么值得看：</strong>今日 GitHub Trending 涨幅第一，反映 AI 工具正在把不同团队的外部工具、规则和工作流做成标准“插件包”，降低复用门槛。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>关注 AI 产品生态的人可以把它看作“AI 工作流应用商店”的雏形，标准化封装会让好用的运营、设计或开发经验更容易在团队里一键分发。</p>
+            <a class="link" href="https://github.com/cursor/plugins" target="_blank" rel="noopener noreferrer">打开项目 →</a>
+            <label class="toggle-bottom" for="cr0">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ar1" style="--ord:2;--ord-open:-1">
+          <input type="checkbox" class="tg" id="cr1" hidden>
+          <div class="card-top"><span class="badge github">GitHub</span><span class="meta">15,157 stars · 今日 +2,326</span></div>
+          <h3>0x0funky/agent-sprite-forge</h3>
+          <p class="author">Python</p>
+          <p class="tagline">用一句话指令让 AI Agent 生成 2D 游戏美术素材（角色、动作、地图），并已支持直接做出能在浏览器里游玩的完整小游戏。</p>
+          <label class="toggle" for="cr1"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">用一句话指令让 AI Agent 生成 2D 游戏美术素材（角色、动作、地图），并已支持直接做出能在浏览器里游玩的完整小游戏。</p>
+            <div class="discussion"><strong>为什么值得看：</strong>把原本需要策划、原画、动画、前端配合的小游戏链路，压缩成智能体技能包，单日新增 2,326 stars。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做营销活动、社群互动或轻内容试错时，可以用这类工具快速拼出可试玩的活动小游戏原型，大幅压低创意验证成本。</p>
+            <a class="link" href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener noreferrer">打开项目 →</a>
+            <label class="toggle-bottom" for="cr1">收起 ▴</label>
+          </div>
+        </article>
+        <article class="card" id="ar2" style="--ord:4;--ord-open:1">
+          <input type="checkbox" class="tg" id="cr2" hidden>
+          <div class="card-top"><span class="badge github">GitHub</span><span class="meta">226,684 stars · 今日 +515</span></div>
+          <h3>firecrawl/firecrawl</h3>
+          <p class="author">TypeScript</p>
+          <p class="tagline">连接网页和 AI 智能体的“知识基础设施”，能把杂乱网页直接抓取并整理成大模型好读的结构化资料。</p>
+          <label class="toggle" for="cr2"><span class="t-open">展开 ▾</span><span class="t-close">收起 ▴</span></label>
+          <div class="more">
+            <p class="summary-text">连接网页和 AI 智能体的“知识基础设施”，能把杂乱网页直接抓取并整理成大模型好读的结构化资料。</p>
+            <div class="discussion"><strong>为什么值得看：</strong>很多 AI Agent 干活卡在“读不懂网页排版、拿不到干净数据”，它是目前开源社区最常用的网页转资料底座之一。</div>
+            <p class="impact"><strong>对运营/内容人：</strong>做竞品动态跟踪、行业资料搜集或内容选题库时，让技术同事接上这类工具就能把分散的公开网页自动喂给 AI 做总结。</p>
+            <a class="link" href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener noreferrer">打开项目 →</a>
+            <label class="toggle-bottom" for="cr2">收起 ▴</label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="takeaway">
+      <h2>今日观察</h2>
+      <div class="takeaway-grid">
+        <div class="takeaway-item"><span>01</span><p><strong>AI 算力的“暗账”开始摊在台面上。</strong> 英伟达可能从算力云“金主”变成竞争对手，Anthropic 一边封禁 Grok 蒸馏一边拟每月向 SpaceX 付 30 亿美元买算力，美国还要紧急叫停燃煤电厂退役给数据中心供电。算力竞争已经从比谁卡多，进入资金、电力与地盘博弈的深水区。</p></div>
+        <div class="takeaway-item"><span>02</span><p><strong>闭源变现与隐私信任的拉锯同时加剧。</strong> 阿里千问最新的图像和语音模型接连登顶却不再默认开源，Anthropic 却因客户端采集与收紧零数据保留承诺吃上集体诉讼。模型越来越强，大厂更想直接收费，而用户和企业客户对“数据到底去哪了”的警惕也在上升。</p></div>
+        <div class="takeaway-item"><span>03</span><p><strong>年末从业者集体给“AI 泡沫感”降温。</strong> 从花 3 小时调工作流省 5 分钟活的“十大伪需求”，到把 AI 探索出的规律固化成普通代码脚本、再重新反思亲手写作与思考的价值——用过一整年 AI 之后，大家越来越看重真实业务产出，而不是形式上的自动化。</p></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>数据采集时间：2026-12-31 15:01 CST · 时间窗口：2026-12-30 15:01 至 2026-12-31 15:01（北京时间） · <a class="archive-link" href="./">查看往期日报 →</a></p>
+      <p>说明：X、微博、知乎、即刻内容均来自公开帖子；AI Hot（aihot.news 官方接口）、aihot.today、GitHub Trending 为公开页面或接口。本期 X 14 个关注账号（@OpenAI、@deepseek_ai、@elonmusk、@xAI、@AnthropicAI、@rowancheung、@_akhaliq、@simonw、@emollick、@dotey、@op7418、@Khazix0918、@zarazhangrui、@rohanpaul_ai）窗口内未返回新帖；微博潘乱过去 24 小时无新帖，极客公园、tombkeeper、张岱樾、梁赛、梁斌penny、猫叔在硅谷、AIGC·非著名程序员、蚁工厂、Sunbelife 等 9 位博主因页面返回空内容报错（SyntaxError: Unexpected end of JSON input）本次未采集到。知乎热榜共抓取 4 条，其中 2 条非 AI 话题（古巴军事行动与日元贬值、上海九院医学论文争议）已剔除。WSJ（401）、ArsTechnica（405）及需脚本渲染的 36Kr、TechInAsia 无法直接读取正文，本期未采用其正文；标注“经 AI Hot 收录”或“据摘要”的条目，依据其公开摘要与已打开原文核对。小红书需要登录，未纳入。互动数为采集时页面显示值。本报只报道市场事实与出处，不构成任何投资建议。</p>
+    </footer>
+  </main>
+  <script>
+  // 点卡片底部的“收起”：收起后把页面滚回这张卡片，免得跳到不相干的位置（没有这段脚本也能收起，只是不会自动滚回）
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".toggle-bottom");
+    if (b) setTimeout(function () { b.closest("article").scrollIntoView({ block: "start" }); }, 0);
+  });
+  </script>
+</body>
+</html>
